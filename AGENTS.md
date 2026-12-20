@@ -6,8 +6,14 @@ Instructions for AI coding agents updating this project. Agentic updates are aut
 
 A static page plus a Discord embed image: for each video codec, the minimum Intel platform that can hardware encode or decode it with Quick Sync. The image (`card.png`) is the primary output; people click through to the page for the full table.
 
-- Repo: `rebrch/homelab-discord-embeds`. **One embed per branch**, each an unrelated (orphan) history. This branch is `qsv`. Don't merge, rebase onto or copy files from other branches unless asked.
-- Hosting: Cloudflare Pages project `homelab-embed-qsv`, production branch `qsv`, preview builds off, Git integration. A push to `qsv` deploys in about a minute to https://qsv.embed.homelab.place (also `homelab-embed-qsv.pages.dev`).
+- Hosting: Cloudflare Pages project `discord-embed-qsv`, Git integration. See **Branches and deploys** below.
+
+## Branches and deploys
+
+- Repo: `rebrch/discord-embed-qsv`. One embed per repo; other embeds live in their own `discord-embed-*` repos.
+- **`dev`**: all work goes here. Pushes deploy a preview to https://dev.discord-embed-qsv.pages.dev.
+- **`main`**: the live site, https://qsv.embed.homelab.place (Cloudflare Pages project `discord-embed-qsv`). Direct pushes are blocked: open a pull request from `dev` to `main`. Merging deploys in about a minute.
+- Never force-push or delete `main`; the repo rules block both.
 
 ## Layout
 
@@ -52,4 +58,4 @@ npm run build
 
 - Author as `rebrch <30938747+rebrch@users.noreply.github.com>`. **Never commit a personal email address**; the repo is public.
 - Add a `Co-Authored-By` trailer for the agent.
-- Push only to `qsv`. Don't force-push unless the owner asks.
+- Commit and push to `dev`, then open a pull request to `main`. Don't force-push unless the owner asks.

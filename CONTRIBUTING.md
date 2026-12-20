@@ -13,7 +13,7 @@ The "you need X or newer" sentences are **worked out automatically** from the pl
    npm run build
    ```
    Then open `dist/card.png` (the Discord image) and `dist/index.html` (the page).
-3. Open a pull request against the **`qsv`** branch (not the repo's default branch). Say what you changed and link a source: Intel's specs, the Intel media driver README, or Wikipedia.
+3. Open a pull request against the **`dev`** branch. Say what you changed and link a source: Intel's specs, the Intel media driver README, or Wikipedia.
 
 Once merged, the site redeploys automatically in about a minute.
 

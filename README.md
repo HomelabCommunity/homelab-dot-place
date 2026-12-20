@@ -13,7 +13,7 @@ npm ci
 npm run build   # writes dist/: index.html and card.png (the Discord image)
 ```
 
-Pushes to the `qsv` branch deploy automatically to Cloudflare Pages.
+Work happens on `dev`, which deploys a preview to https://dev.discord-embed-qsv.pages.dev. `main` is the live site: it changes only through a pull request from `dev`, and each merge deploys automatically to Cloudflare Pages.
 Discord caches link previews, so links that were already posted keep their old preview.
 
 Data comes from [Wikipedia: Intel Quick Sync Video](https://en.wikipedia.org/wiki/Intel_Quick_Sync_Video#Hardware_decoding_and_encoding) (CC BY-SA 4.0). The table it was taken from is saved in [`docs/wikipedia-table.wiki`](docs/wikipedia-table.wiki).

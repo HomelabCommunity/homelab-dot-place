@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node src/build.mjs",
     "preview": "npm run build && npx wrangler pages dev dist",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name homelab-embed-qsv"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name discord-embed-qsv"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",
