@@ -33,7 +33,8 @@ A static page plus a Discord embed image: for each video codec, the minimum Inte
 - `cpuGen` (Core line only) drives the yellow generation superscripts (small, not bold) in the encode/decode table (`genTags()` in `build.mjs`; the tag sits on the platform name: "Meteor Lake ᵁˡᵗʳᵃ ¹⁺ or newer") and in "Which platform is my CPU?". The summary sentences at the top show no generation tags. Keep it on every Core platform. `gpu` is the graphics generation: never show it as if it were the CPU generation.
 - "Which platform is my CPU?" groups neighbouring platforms with the same `cpuGen` (`platformGroups()`), and lists `cpus` one form factor per line (label left out when there is only one).
 - Text wrapping in the image (`segText()`): lines only break after a space, so commas and superscripts stay with the word before them, and each rule part (`part` id from `joinParts()`) never wraps inside: "Tiger Lake ¹¹ᵗʰ – Alder/Raptor Lake ¹⁴ᵗʰ" stays on one line. The table columns must be wide enough for the longest part. Don't position superscripts with `top` offsets; they overlap when a line wraps.
-- Neighbouring rows of one codec family (`<name> <n>-bit`) are merged automatically by `mergeRows()` when their Core and Arc requirements match for encode and decode (e.g. "VP9 8/10-bit"); a low-power difference is shown inline. Keep codec names in the `<name> <n>-bit` form so this keeps working. The full table on the page always keeps every codec as its own column.
+- Each cell: one line per platform range (`partLines()`), then `Low-power:` and `Arc:` on their own lines. A merged row's low-power difference goes on a second line under the low-power text (`low.more`).
+- Neighbouring rows of one codec family (`<name> <n>-bit`) are merged automatically by `mergeRows()` when their Core and Arc requirements match for encode and decode (e.g. "VP9 8/10-bit"); a low-power difference is shown on its own line. Keep codec names in the `<name> <n>-bit` form so this keeps working. The full table on the page always keeps every codec as its own column.
 - Colours are fixed in `P` in `build.mjs`: encode = green, decode = blue (`link`), CPU generation = yellow (`gen`), sub-section headers = pink (`section`). Keep the headlines' "encode"/"decode" words in the same colours as the table.
 - `PROD_URL` in `build.mjs` is the production URL. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists, so change the default there if the domain changes.
 - Keep `meta.source.url` pointing at the exact Wikipedia revision (`oldid`) the data matches, and keep the CC BY-SA attribution on the page and image.
@@ -55,7 +56,7 @@ npm ci
 npm run build
 ```
 
-- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1960 px wide and grows in height.
+- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1800 px wide and grows in height.
 - Satori gotchas: every element with children needs `display: 'flex'`; the padded root needs `boxSizing: 'border-box'`; the bundled Inter font is Latin-only, so emoji and symbols like ⚠ or ✓ won't render (`≈` is mapped to `~`).
 - Discord caches previews per URL. The `?v=<hash>` on `og:image` changes when the image changes, but already-posted links keep the old preview.
 
