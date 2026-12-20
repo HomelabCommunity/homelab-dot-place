@@ -9,8 +9,11 @@ import * as C from './content.mjs';
 const require = createRequire(import.meta.url);
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
-// Production URL for absolute og:image links. Set SITE_URL in the Pages project env if it differs.
-const SITE_URL = (process.env.SITE_URL || 'https://poweredge.embed.homelab.place').replace(/\/$/, '');
+// Absolute base for og:image. Production (branch main) and local builds use PROD_URL. Pages preview builds (branch dev)
+// use their own deployment URL, so a dev link previews the dev image. Dashboard env vars are ignored because wrangler.toml exists.
+const PROD_URL = 'https://poweredge.embed.homelab.place';
+const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main' ? process.env.CF_PAGES_URL : '';
+const SITE_URL = (process.env.SITE_URL || preview || PROD_URL).replace(/\/$/, '');
 
 // Discord dark theme palette
 const P = {

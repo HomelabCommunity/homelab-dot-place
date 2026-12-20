@@ -6,14 +6,14 @@ A quick reference for buying used Dell PowerEdge servers: which generations are 
 
 ## Updating the content
 
-All content lives in [`src/content.mjs`](src/content.mjs). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to edit it.
+All content lives in [`src/content.mjs`](src/content.mjs). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to edit it. Agents: see [AGENTS.md](AGENTS.md).
 
 ```sh
 npm ci
 npm run build   # writes dist/: index.html, card.png (the Discord image), discord.md (paste-able message)
 ```
 
-Pushes to the `poweredge` branch deploy automatically to Cloudflare Pages.
+Work happens on `dev`, which deploys a preview to https://dev.discord-embed-poweredge.pages.dev. `main` is the live site: it changes only through a pull request from `dev`, and each merge deploys automatically to Cloudflare Pages.
 Discord caches link previews, so links that were already posted keep their old preview.
 
 ## Maintenance

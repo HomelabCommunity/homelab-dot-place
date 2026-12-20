@@ -11,7 +11,7 @@ All the text on the page, the Discord embed image and the Discord message comes 
    npm run build
    ```
    Then open `dist/card.png` (the Discord image) and `dist/index.html` (the page).
-3. Open a pull request against the `poweredge` branch. Say what you changed and, for factual changes, where it comes from.
+3. Open a pull request against the **`dev`** branch. Say what you changed and, for factual changes, where it comes from.
 
 Once merged, the site redeploys automatically in about a minute.
 
