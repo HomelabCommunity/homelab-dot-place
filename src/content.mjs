@@ -6,8 +6,8 @@ export const meta = {
   title: 'Intel Quick Sync: What Do You Need?',
   repo: 'https://github.com/rebrch/homelab-discord-embeds/tree/qsv',
   description: [
-    'The minimum Intel CPU or Arc GPU for hardware encoding and decoding each codec with Quick Sync.',
-    'Encoding HEVC needs Kaby Lake or newer. Encoding AV1 needs Meteor Lake or an Arc card.',
+    'The minimum Intel CPU or Arc GPU to hardware encode and decode each codec with Quick Sync.',
+    'Click the image for quick info. Click the link to see full details and the chart.',
     'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/homelab-discord-embeds/tree/qsv>)',
   ],
   source: {

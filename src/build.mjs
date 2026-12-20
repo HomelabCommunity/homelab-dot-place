@@ -29,7 +29,8 @@ const linkText = (s) => s.replace(LINK, '$1');
 const linkPlain = (s) => s.replace(LINK, '$1: $2');
 const md2html = (s) => segs(s).map((x) => (x.b ? `<b>${esc(x.t)}</b>` : esc(x.t))).join('')
   .replace(/\[([^\]]+)\]\(&lt;([^)]+?)&gt;\)/g, '<a href="$2">$1</a>');
-const tagline = C.meta.description[2];
+const tagline = C.meta.description.find((l) => LINK.test(l)) ?? C.meta.description.at(-1); // the contribution line
+LINK.lastIndex = 0;
 const ogDesc = C.meta.description.map(linkPlain).join('\n');
 
 // ---------- rules: "you need X or newer", worked out from the platform table ----------
@@ -254,7 +255,7 @@ function page(imgVersion) {
     ${C.notes.map((n) => `<p>${md2html(n)}</p>`).join('\n    ')}
   </section>
   <section>
-    <details>
+    <details open>
       <summary>Full table by platform</summary>
       <p class="src">E+D = encode and decode · D = decode only · hyb = Linux hybrid driver only · · = none</p>
       <div class="scroll">${matrix}
