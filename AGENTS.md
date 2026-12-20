@@ -1,0 +1,55 @@
+# AGENTS.md
+
+Instructions for AI coding agents updating this project. Agentic updates are authorized (see README).
+
+## What this is
+
+A static page plus a Discord embed image: for each video codec, the minimum Intel platform that can hardware encode or decode it with Quick Sync. The image (`card.png`) is the primary output; people click through to the page for the full table.
+
+- Repo: `rebrch/homelab-discord-embeds`. **One embed per branch**, each an unrelated (orphan) history. This branch is `qsv`. Don't merge, rebase onto or copy files from other branches unless asked.
+- Hosting: Cloudflare Pages project `homelab-embed-qsv`, production branch `qsv`, preview builds off, Git integration. A push to `qsv` deploys in about a minute to https://qsv.embed.homelab.place (also `homelab-embed-qsv.pages.dev`).
+
+## Layout
+
+| Path | Purpose |
+|---|---|
+| `src/content.mjs` | All content. `platforms` is the source of truth. |
+| `src/build.mjs` | Builds `dist/index.html` and `dist/card.png` (satori + resvg, no browser) |
+| `docs/wikipedia-table.wiki` | Snapshot of the Wikipedia table the data came from, with its revision id |
+| `public/_headers` | Cloudflare Pages headers, copied into `dist/` |
+| `wrangler.toml` | Pages config (`pages_build_output_dir = "dist"`) |
+
+## Rules
+
+- **Edit data, not prose.** The encode/decode sentences and headlines are generated from `platforms[].s` by `rule()` in `build.mjs`. Never hard-code a platform name into a sentence.
+- Keep `platforms` **oldest first within each `line`** (`core`, `low`, `arc`); `rule()` relies on that order.
+- Support values: `'full'` (encode + decode), `'dec'` (decode only), `'hyb'` (Linux hybrid only, treated as unsupported), or leave the codec out.
+- `SITE_URL` default in `build.mjs` is the production URL. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists, so change the default there if the domain changes.
+- Keep `meta.source.url` pointing at the exact Wikipedia revision (`oldid`) the data matches, and keep the CC BY-SA attribution on the page and image.
+
+## Refreshing from Wikipedia
+
+1. Fetch the current wikitext: `https://en.wikipedia.org/w/index.php?title=Intel_Quick_Sync_Video&action=raw`. Get the revision id from `https://en.wikipedia.org/w/api.php?action=query&prop=revisions&titles=Intel_Quick_Sync_Video&rvprop=ids|timestamp&format=json`.
+2. Diff the table section against `docs/wikipedia-table.wiki`. If nothing changed, stop.
+3. The table uses heavy `rowspan`. Expand it into a full platform × codec grid with a script rather than reading it by eye, then spot-check a few cells.
+4. Map cells: `{{Yes}}` → `'full'`; `{{Partial|Decode}}` → `'dec'`; anything "on Linux only" (hybrid driver) → `'hyb'`; `{{No}}` → omit. Chroma limits and footnotes (4:2:0 only, "Encode 4:2:0 only") go in `notes`, not in `s`.
+5. Columns map to ids: MPEG-2 `mpeg2`, AVC 8/10-bit `h264`/`h264_10`, VC-1 `vc1`, JPEG `jpeg`, VP8 `vp8`, HEVC 8/10/12-bit `hevc8`/`hevc10`/`hevc12`, VP9 8/10/12-bit `vp9_8`/`vp9_10`/`vp9_12`, AV1 `av1`, VVC `vvc`. Cantiga and Clarkdale/Arrandale are left out on purpose (pre-Quick Sync).
+6. Update `platforms`, the snapshot in `docs/wikipedia-table.wiki` (keep its header comment) and the `oldid` in `meta.source.url`.
+7. If a new platform appears, add example CPUs to `cpus` from Intel's own specs.
+
+## Build and check
+
+```sh
+npm ci
+npm run build
+```
+
+- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1600 px wide and grows in height.
+- Satori gotchas: every element with children needs `display: 'flex'`; the padded root needs `boxSizing: 'border-box'`; the bundled Inter font is Latin-only, so emoji and symbols like ⚠ or ✓ won't render (`≈` is mapped to `~`).
+- Discord caches previews per URL. The `?v=<hash>` on `og:image` changes when the image changes, but already-posted links keep the old preview.
+
+## Commits
+
+- Author as `rebrch <30938747+rebrch@users.noreply.github.com>`. **Never commit a personal email address**; the repo is public.
+- Add a `Co-Authored-By` trailer for the agent.
+- Push only to `qsv`. Don't force-push unless the owner asks.

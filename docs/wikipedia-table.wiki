@@ -1,0 +1,168 @@
+<!-- Snapshot of the source table, for diffing when Wikipedia changes.
+Source: https://en.wikipedia.org/w/index.php?title=Intel_Quick_Sync_Video&oldid=1375324355 (section: Hardware decoding and encoding)
+Revision 1375324355, 2026-09-17. Text licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), Wikipedia contributors. -->
+
+{| class="wikitable sortable sticky-header-multi" style="font-size:85%"
+|+Fixed-function Quick Sync Video format support
+|-
+! rowspan="2" class="unsortable" |Platform 
+! rowspan="2" class="unsortable" |[[Intel Graphics Technology#Generations|Gen]]
+! rowspan="2" class="unsortable" |[[H.262/MPEG-2 Part 2|MPEG-2]]
+! colspan="2" class="unsortable" |[[Advanced Video Coding|AVC]]
+! rowspan="2" class="unsortable" |[[VC-1]]
+! rowspan="2" class="unsortable" |[[JPEG]]
+! rowspan="2" class="unsortable" |[[VP8]]
+! colspan="3" class="unsortable" |[[High Efficiency Video Coding|HEVC]] (4:2:0/4:2:2/4:4:4)
+! colspan="3" class="unsortable" |[[VP9]] (4:2:0/4:4:4)
+! class="unsortable" |[[AV1]] (4:2:0/4:4:4)
+! rowspan="2"class="unsortable" |[[Versatile Video Coding|VVC]]
+|- style="white-space:nowrap"
+! class="unsortable" | 8-bit
+! class="unsortable" | 10-bit
+! class="unsortable" | 8-bit
+! class="unsortable" | 10-bit
+! class="unsortable" | 12-bit
+! class="unsortable" | 8-bit
+! class="unsortable" | 10-bit
+! class="unsortable" | 12-bit
+! class="unsortable" | 8/10-bit
+|-
+| {{rh}} | [[Centrino#Montevina platform (2008)|Cantiga]]
+| {{rh}} | 4
+| rowspan="3" {{Partial|Decode}}
+|{{No}}
+| rowspan="21" {{No}}
+| rowspan="2" {{No}}
+| rowspan="3" {{No}}
+| rowspan="4" {{No}}
+| rowspan="7" {{No}}
+| rowspan="9" {{No}}
+| rowspan="14" {{No}}
+| rowspan="5" {{No}}
+| rowspan="10" {{No}}
+| rowspan="14" {{No}}
+| rowspan="14" {{No}}<ref>{{cite web |title=Intel Details Gen11 Graphics & Sunny Cove For Icelake |url=https://www.phoronix.com/scan.php?page=news_item&px=Intel-Gen11-Graphics-Details}}</ref>
+| rowspan="20" {{No}}
+|-
+| {{rh}} | [[Clarkdale (microprocessor)|Clarkdale]] /<br/>[[Arrandale]]
+| {{rh}} | 5
+|{{Partial|Decode}}
+|-
+| {{rh}} | [[Sandy Bridge]]
+| {{rh}} | 6
+| rowspan="20" {{Yes}}
+| rowspan="16" {{Partial|Decode}}
+|-
+| {{rh}} | [[Ivy Bridge (microarchitecture)|Ivy Bridge]]
+| {{rh}} | 7
+| rowspan="10" {{Yes}}
+| rowspan="4" {{Partial|Decode}}
+|-
+| {{rh}} | [[Haswell (microarchitecture)|Haswell]]
+| rowspan="2" {{rh}} |7.5
+| rowspan="2" {{Partial|Encode on Linux only}}{{Efn-ua|name=hybrid|Partially-acceleration (hybrid) probvided by [https://github.com/intel/intel-hybrid-driver intel-hybrid-driver].<ref name="arch-hybrid-codec">{{cite web |date=16 October 2021 |title=Hardware video acceleration - ArchWiki (VA-API drivers comparison table) |url=https://wiki.archlinux.org/title/Hardware_video_acceleration#VA-API_drivers |website=ArchWiki}}</ref>}}
+|-
+| {{rh|style=white-space:nowrap}} | [[Haswell Refresh]]
+| rowspan="4" {{Partial|Decode on Linux only}}{{Efn-ua|name=hybrid}}<br />(4:2:0)
+|-
+| {{rh}} | [[Broadwell (microarchitecture)|Broadwell]]
+| rowspan="2" {{rh}} |8
+|{{Partial|Encode on Linux only,}}{{Efn-ua|name=hybrid}} decode
+|-
+| {{rh}} | [[Silvermont#List of Airmont processors|Braswell /<br/>Cherry Trail]]
+| rowspan="15" {{Yes}}
+| rowspan="6" {{Yes}}
+|{{Partial|Decode}}<br />(4:2:0)
+|-
+| {{rh}} | [[Skylake (microarchitecture)|Skylake]]
+| rowspan="2" {{rh}} |9
+| rowspan="4" {{Yes}}<br />(4:2:0)
+|-
+| {{rh}} | [[Goldmont|Apollo Lake]]<ref>{{cite web |author=Zak Killian |date=2017-12-05 |title=Intel takes the lid off the full specs of its Apollo Lake NUCs |url=http://techreport.com/news/31065/intel-takes-the-lid-off-the-full-specs-of-its-apollo-lake-nucs |access-date=2017-10-20 |publisher=The Tech Report}}</ref>
+|{{Partial|Decode}}<br />(4:2:0)
+| rowspan="3" {{Partial|Decode}}<br />(4:2:0)
+|-
+| {{rh|style=white-space:nowrap}} | [[Kaby Lake]] /<br/>[[Coffee Lake]] /<br/>[[Comet Lake]]<ref>{{cite web |date=6 August 2021 |title=Encode and Decode Capabilities for 7th Generation Intel® Core™ Processors and Newer |url=https://software.intel.com/content/www/us/en/develop/articles/encode-and-decode-capabilities-for-7th-generation-intel-core-processors-and-newer.html}}</ref> /<br/>[[Whiskey Lake]]<ref>{{cite web |date=3 April 2022 |title=Supported Platforms |url=https://github.com/intel/media-driver#supported-platforms |website=[[GitHub]]}}</ref>
+| rowspan="2" {{rh}} |9.5
+| {{Yes}}<br />(4:2:0)
+| rowspan="2" {{Partial|Decode}}<br />(4:2:0)
+|-
+| {{rh}} | [[Gemini Lake]]<ref>{{cite web |date=2017-08-13 |title=New Features of Intel Gemini Lake Processors – HDMI 2.0, 10-bit VP9 Codec, 4-Wide Pipeline, and More |url=https://www.cnx-software.com/2017/08/13/new-features-of-intel-gemini-lake-processors-hdmi-2-0-10-bit-vp9-codec-4-way-pipeline-and-more/ |access-date=2017-10-20 |publisher=CNXSoft}}</ref>
+| {{Partial|Decode}}<br />(4:2:0)
+|-
+| {{rh}} | [[Ice Lake (microprocessor)|Ice Lake]]<ref>{{cite web |date=25 January 2019 |title=Intel Media Driver - HW Media Features |url=https://github.com/intel/media-driver/blob/master/README.md#hw-media-features |website=[[GitHub]]}}</ref>
+| rowspan="2" {{rh}} |11
+| {{Yes}}
+| {{Yes}}
+| rowspan="10" {{Yes}}
+| rowspan="10" {{Yes}}
+|-
+| {{rh}} | [[Tremont (microarchitecture)|Jasper Lake]]
+|{{Partial|Decode}}
+| rowspan="2" {{Partial|Decode}}
+| {{Yes}}{{Efn-ua|Does not support 4:2:2 encoding.|name=hevc-422}}
+| {{Yes}}{{Efn-ua|name=hevc-422}}
+|-
+| {{rh}} | [[Tiger Lake (microprocessor)|Tiger Lake]]
+| rowspan="2" {{rh}} |12 ([[Intel Xe|Xe]])
+| rowspan="3" {{Yes}}
+| rowspan="4" {{Yes}}
+| rowspan="4" {{Yes}}
+| rowspan="3" {{Yes}}<br />(Encode 4:2:0 only)
+| rowspan="8" {{Partial|Decode}}
+| rowspan="3" {{Partial|Decode}}<br />(4:2:0)
+|-
+| {{rh}} | [[Rocket Lake]]
+| rowspan="3" {{No}}
+|-
+| {{rh}} | [[Alder Lake (microprocessor)|Alder Lake]] /<br/>[[Raptor Lake]]<ref name="intelmediadriver">{{cite web |date=24 December 2020 |title=Intel Media Driver - HW Media Features |url=https://github.com/intel/media-driver/blob/master/README.md#hw-media-features |website=[[GitHub]]}}</ref>
+| {{rh}} | 12.2
+|-
+| {{rh|style=white-space:nowrap}} | [[Intel Arc|Arc Alchemist]]<ref>{{cite web |date=29 March 2022 |title=Intel(R) Media Driver for VAAPI - Decoding/Encoding Features |url=https://github.com/intel/media-driver/blob/acb4720139cb7067794582efa1317951ea9b63b2/README.md#decodingencoding-features |access-date=2 December 2022 |website=[[GitHub]]}}</ref>
+| rowspan="2" {{rh}} |12.7
+| rowspan="5" {{Partial|Decode}}
+| rowspan="5" {{Partial|Decode}}
+| rowspan="4" {{Yes}}<br />(4:2:0)
+|-
+| {{rh}} | [[Meteor Lake]] /<br/>[[Arrow Lake (microprocessor)|Arrow Lake]]
+| rowspan="4" {{No}}
+| rowspan="4" {{Partial|Decode}}
+| {{Yes}}{{Efn-ua|name=hevc-422}}
+| {{Yes}}{{Efn-ua|name=hevc-422}}
+|-
+| {{rh}} | [[Intel Arc|Arc Battlemage]]
+| rowspan="2" {{rh}}  |Xe 2
+| rowspan="3" {{Yes}}
+| rowspan="3" {{Yes}}
+|-
+| {{rh}} | [[Lunar Lake]]
+| rowspan="2" {{Partial|Decode}}
+|-
+| {{rh}} | [[Panther Lake (microprocessor)|Panther Lake]]
+| {{rh}} | Xe 3
+|{{Partial|Decode}}<ref name="ptl-ds" />
+|{{Yes}}<ref name="ptl-ds">{{cite tech report |url=https://www.intel.com/content/www/us/en/content-details/872188/intel-core-ultra-series-3-processor-datasheet-volume-1-of-2.html |title=Intel® Core™ Ultra Series 3 processor Datasheet |volume=1}}</ref>
+|-
+! rowspan="2" |Platform
+! rowspan="2" |[[Intel Graphics Technology#Generations|Gen]]
+! rowspan="2" |[[H.262/MPEG-2 Part 2|MPEG-2]]
+! colspan="2" |[[Advanced Video Coding|AVC]]
+! rowspan="2" |[[VC-1]]
+! rowspan="2" |[[JPEG]]
+! rowspan="2" |[[VP8]]
+! colspan="3" |[[High Efficiency Video Coding|HEVC]] (4:2:0/4:2:2/4:4:4)
+! colspan="3" |[[VP9]] (4:2:0/4:4:4)
+![[AV1]] (4:2:0/4:4:4)
+! rowspan="2" |[[Versatile Video Coding|VVC]]
+|-
+!8-bit
+!10-bit
+!8-bit
+!10-bit
+!12-bit
+!8-bit
+!10-bit
+!12-bit
+!8/10-bit
+|}
+{{Notelist-ua}}
