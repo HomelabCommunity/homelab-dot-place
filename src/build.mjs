@@ -103,9 +103,27 @@ function mergeRows(list) {
 }
 const rows = mergeRows(rules);
 
+// "Which platform is my CPU?": neighbours in the same line with the same cpuGen become one entry
+// ("Haswell + Refresh", "Tiger Lake / Rocket Lake"); example models merge per form factor.
+function platformGroups(line) {
+  const out = [];
+  for (const p of C.platforms.filter((x) => x.line === line)) {
+    const prev = out.at(-1);
+    if (prev && p.cpuGen && prev.cpuGen === p.cpuGen) {
+      const last = prev.names.at(-1);
+      prev.names.push(p.name.startsWith(`${last} `) ? `+ ${p.name.slice(last.length + 1)}` : `/ ${p.name}`);
+      for (const [k, v] of Object.entries(p.cpus)) prev.cpus[k] = prev.cpus[k] ? `${prev.cpus[k]}, ${v}` : v;
+    } else out.push({ names: [p.name], cpuGen: p.cpuGen, cpus: { ...p.cpus } });
+  }
+  return out.map((g) => {
+    const keys = Object.keys(C.formFactors).filter((k) => g.cpus[k]);
+    return { name: g.names.join(' '), cpuGen: g.cpuGen, lines: keys.map((k) => ({ label: keys.length > 1 ? C.formFactors[k] : null, models: g.cpus[k] })) };
+  });
+}
+
 const CAP = { encode: P.green, decode: P.link };
 // A rule part as styled segments: platform names bold, then the CPU generation tag
-function partSegs(x, nameColor) {
+function partSegs(x, nameColor, tags = true) {
   const out = [];
   let rest = x.label;
   for (const n of x.names) {
@@ -115,12 +133,12 @@ function partSegs(x, nameColor) {
     rest = rest.slice(i + n.length);
   }
   if (rest) out.push({ t: rest });
-  if (x.tag) { out.at(-1).t += ' '; out.push({ t: x.tag, b: true, c: P.gen }); } // space stays with the text before it
+  if (x.tag && tags) out.push({ t: x.tag, sup: true, c: P.gen });
   return out;
 }
 // Several parts joined with ", " kept on the end of the previous part, so a line never starts with a comma
-const joinParts = (parts, nameColor) => parts.flatMap((p, i) => {
-  const out = partSegs(p, nameColor);
+const joinParts = (parts, nameColor, tags = true) => parts.flatMap((p, i) => {
+  const out = partSegs(p, nameColor, tags);
   if (i < parts.length - 1) out.at(-1).t += ', ';
   return out;
 });
@@ -128,7 +146,7 @@ const joinParts = (parts, nameColor) => parts.flatMap((p, i) => {
 function headline(h) {
   const r = R[h.codec][h.cap], core = r.core, arc = r.arc, c = CAP[h.cap];
   const out = [{ t: 'If you want to ' }, { t: h.cap, b: true, c }, { t: ' ' }, { t: h.label, b: true, c }, { t: ', you need ' }];
-  if (core) out.push(...joinParts(core.parts, P.text));
+  if (core) out.push(...joinParts(core.parts, P.text, false));
   if (arc) out.push({ t: core ? ', or ' : '' }, ...(arc.text === 'all' ? [{ t: 'any ' }, { t: 'Arc', b: true, c: P.text }, { t: ' card' }] : [{ t: 'an ' }, { t: `Arc ${arc.text}`, b: true, c: P.text }]));
   out.push({ t: '.' });
   return out;
@@ -142,11 +160,23 @@ const rich = (s, style = {}, boldColor = P.text) =>
   h('div', { display: 'flex', flexWrap: 'wrap', ...style },
     segs(s).flatMap((x) => x.t.split(/(?<= )/).map((w) =>
       h('span', x.b ? { fontWeight: 800, color: boldColor, whiteSpace: 'pre' } : { whiteSpace: 'pre' }, w))));
-// styled segments [{t, b, c}] -> wrapping text
-const segText = (list, style = {}) =>
-  h('div', { display: 'flex', flexWrap: 'wrap', ...style },
-    list.flatMap((x) => x.t.split(/(?<= )/).map((w) =>
-      h('span', { whiteSpace: 'pre', ...(x.b ? { fontWeight: 800 } : {}), ...(x.c ? { color: x.c } : {}) }, w))));
+// styled segments [{t, b, c, sup}] -> wrapping text. Lines only break after a space: punctuation and superscripts
+// stay glued to the word before them. A superscript sits at the top of its word group (no position offsets).
+function segText(list, style = {}) {
+  const words = [];
+  for (const x of list) {
+    const parts = x.sup ? [x.t] : x.t.split(/(?<= )/);
+    for (const w of parts) {
+      const span = h('span', { whiteSpace: 'pre', ...(x.b ? { fontWeight: 800 } : {}), ...(x.c ? { color: x.c } : {}), ...(x.sup ? SUP : {}) }, w);
+      const prev = words.at(-1);
+      if (prev && !/\s$/.test(prev.text)) { prev.spans.push(span); prev.text += w; } else words.push({ spans: [span], text: w });
+    }
+  }
+  return h('div', { display: 'flex', flexWrap: 'wrap', ...style },
+    words.map((g) => (g.spans.length === 1 ? g.spans[0] : h('div', { display: 'flex', alignItems: 'flex-start' }, g.spans))));
+}
+// generation badge: superscript, not bold
+const SUP = { fontSize: 14, fontWeight: 400, marginLeft: 3, marginTop: -1 };
 const groupTitle = (t, pad) => h('div', { display: 'flex', padding: pad, fontSize: 21, fontWeight: 800, letterSpacing: 2, color: P.section }, t.toUpperCase());
 const sectionTitle = (t, extra = {}) => h('div', { display: 'flex', fontSize: 20, fontWeight: 800, letterSpacing: 2, color: P.faint, ...extra }, t.toUpperCase());
 const panel = (style, ...kids) => h('div', { display: 'flex', flexDirection: 'column', background: P.panel, borderRadius: 14, padding: 24, ...style }, ...kids);
@@ -174,12 +204,12 @@ function card() {
   const plat = [];
   for (const [line, label] of Object.entries(C.lines)) {
     plat.push(groupTitle(label, plat.length ? '16px 0 4px' : '0 0 4px'));
-    for (const p of C.platforms.filter((x) => x.line === line)) {
+    for (const g of platformGroups(line)) {
       plat.push(h('div', { display: 'flex', flexDirection: 'column', padding: '5px 0', borderBottom: `2px solid ${P.line}` },
-        h('div', { display: 'flex', alignItems: 'baseline', gap: 10 },
-          h('div', { display: 'flex', fontSize: 19, fontWeight: 700, color: P.text }, p.name),
-          p.cpuGen && h('div', { display: 'flex', fontSize: 19, fontWeight: 800, color: P.gen }, p.cpuGen)),
-        h('div', { display: 'flex', fontSize: 16, color: P.muted }, p.cpus)));
+        segText([{ t: g.name, b: true, c: P.text }, ...(g.cpuGen ? [{ t: g.cpuGen, sup: true, c: P.gen }] : [])], { fontSize: 19 }),
+        ...g.lines.map((l) => h('div', { display: 'flex', fontSize: 16, color: P.muted, gap: 8 },
+          l.label && h('div', { display: 'flex', width: 66, color: P.faint }, l.label),
+          h('div', { display: 'flex', flex: 1 }, l.models)))));
     }
   }
   return h('div', {
@@ -228,6 +258,7 @@ function page(imgVersion) {
   const img = `${SITE_URL}/card.png?v=${imgVersion}`;
   const segHtml = (list) => list.map((x) => {
     const st = x.c ? ` style="color:${x.c}"` : '';
+    if (x.sup) return `<sup class="gen">${esc(x.t)}</sup>`;
     return x.b ? `<b${st}>${esc(x.t)}</b>` : x.c ? `<span${st}>${esc(x.t)}</span>` : esc(x.t);
   }).join('');
   const cellHtml = (r, cap) => {
@@ -242,8 +273,9 @@ function page(imgVersion) {
         <tr><th>${esc(r.name)}</th>${cellHtml(r, 'encode')}${cellHtml(r, 'decode')}</tr>`).join('');
   const platList = Object.entries(C.lines).map(([line, label]) => `
         <h3>${esc(label)}</h3>
-        <ul>${C.platforms.filter((p) => p.line === line).map((p) => `
-          <li><b>${esc(p.name)}</b>${p.cpuGen ? ` <span class="badge">${esc(p.cpuGen)}</span>` : ''}<small>${esc(p.cpus)}</small></li>`).join('')}
+        <ul>${platformGroups(line).map((g) => `
+          <li><b>${esc(g.name)}</b>${g.cpuGen ? `<sup class="gen">${esc(g.cpuGen)}</sup>` : ''}${g.lines.map((l) => `
+            <small>${l.label ? `<span class="ff">${esc(l.label)}</span>` : ''}${esc(l.models)}</small>`).join('')}</li>`).join('')}
         </ul>`).join('');
   const SYM = { full: ['E+D', 'full'], dec: ['D', 'dec'], hyb: ['hyb', 'hyb'] };
   const matrix = `
@@ -300,7 +332,8 @@ function page(imgVersion) {
   .rules tr.group td{padding-top:20px;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${P.section}}
   ul{list-style:none;margin:0;padding:0}
   li{padding:5px 0;border-bottom:2px solid var(--line)}li small{display:block;color:var(--muted)}
-  .badge{color:${P.gen};font-weight:800;margin-left:6px}
+  sup.gen{color:${P.gen};font-weight:400;font-size:.68em;margin-left:2px;white-space:nowrap}
+  li small .ff{display:inline-block;width:62px;color:var(--faint)}
   .notes p{margin:0 0 6px;color:var(--muted)}.notes b{color:var(--text)}
   details summary{cursor:pointer;font-weight:700}
   .scroll{overflow-x:auto;margin-top:12px}
