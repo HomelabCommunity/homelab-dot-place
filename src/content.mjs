@@ -12,7 +12,7 @@ export const meta = {
   ],
 };
 
-// tier drives the colour: good | ok | pricey | expensive | new
+// tier sets the colour (see CONTRIBUTING.md): good | pricey | expensive | new
 export const generations = [
   { gen: '13th', intel: 'Haswell / Broadwell (E5 v3/v4)', amd: null, tier: 'good', price: 'Super cheap', note: 'Still worth using.' },
   { gen: '14th', intel: 'Skylake / Cascade Lake', amd: 'EPYC Naples', tier: 'good', price: 'Affordable', note: 'Skylake super cheap, Cascade Lake getting cheap fast.' },
