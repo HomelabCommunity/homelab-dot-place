@@ -31,7 +31,7 @@ Each platform is one entry in `platforms`:
 | `name` | Shown in "Which platform is my CPU?" |
 | `short` | Used in the sentences ("Kaby Lake or newer") |
 | `line` | `core`, `low` (Celeron/Pentium/Atom) or `arc` (Arc graphics cards). "Or newer" is only ever worked out within one line. |
-| `cpuGen` | Core line only: the Core CPU generation, shown as a small yellow superscript ("Kaby Lake or newer ⁷ᵗʰ⁺") in the table and in "Which platform is my CPU?". Not shown in the summary sentences. Use `–` for a range (`7th–10th`), `Ultra 1–2` for Core Ultra. A trailing `*` points to the first note. |
+| `cpuGen` | Core line only: the Core CPU generation, shown as a small yellow superscript ("Kaby Lake ⁷ᵗʰ⁺ or newer") in the table and in "Which platform is my CPU?". Not shown in the summary sentences. Use `–` for a range (`7th–10th`), `Ultra 1–2` for Core Ultra. A trailing `*` points to the first note. |
 | `gpu` | Intel graphics generation, shown as "Graphics gen" in the full table. Not the same as the CPU generation. |
 | `cpus` | Example models per form factor: keys `desktop`, `mobile`, `mini`, `server`, `tablet`, `card` (labels in `formFactors`). Each becomes its own line; with only one, the label is left out. |
 | `s` | Support per codec: `'full'` = encode and decode, `'dec'` = decode only, `'hyb'` = Linux hybrid driver only (counted as not supported). Leave a codec out for no support. |

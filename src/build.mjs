@@ -55,13 +55,14 @@ function rule(codec, cap, line) {
     const a = list[start], b = list[end], open = end === list.length - 1;
     if (open && line === 'arc' && start === 0) return { label: 'all', names: [] };
     const label = open ? `${a.short} or newer` : start === end ? `${a.short} only` : `${a.short} – ${b.short}`;
-    return { label, names: open || start === end ? [a.short] : [a.short, b.short], tag: genTag(a, b, open, start === end) };
+    return { label, names: open || start === end ? [a.short] : [a.short, b.short], tags: genTags(a, b, open, start === end) };
   });
   return { parts, text: parts.map((x) => x.label).join(', ') };
 }
 
-// CPU generation tag for a run of Core platforms: "7th+", "11th–14th", "10th*" (a trailing * points to a note)
-function genTag(a, b, open, single) {
+// CPU generation tags for a run of Core platforms, one per platform name: ["7th+"], ["10th*"], ["11th", "14th"]
+// (a trailing * points to a note)
+function genTags(a, b, open, single) {
   if (!a.cpuGen) return null;
   const star = /\*$/.test(open || single ? a.cpuGen : b.cpuGen) ? '*' : '';
   const split = (g) => {
@@ -69,9 +70,9 @@ function genTag(a, b, open, single) {
     return [x, y === undefined ? x : x.startsWith('Ultra') && !y.startsWith('Ultra') ? `Ultra ${y}` : y];
   };
   const [first] = split(a.cpuGen), [, last] = split(b.cpuGen);
-  if (open) return `${first}+${star}`;
-  if (single) return `${a.cpuGen.replace(/\*$/, '')}${star}`;
-  return `${first}–${last}${star}`;
+  if (open) return [`${first}+${star}`];
+  if (single) return [`${a.cpuGen.replace(/\*$/, '')}${star}`];
+  return [first, `${last}${star}`];
 }
 const rules = C.codecs.map((c) => ({
   ...c,
@@ -126,14 +127,14 @@ const CAP = { encode: P.green, decode: P.link };
 function partSegs(x, nameColor, tags = true) {
   const out = [];
   let rest = x.label;
-  for (const n of x.names) {
+  x.names.forEach((n, k) => {
     const i = rest.indexOf(n);
     if (i > 0) out.push({ t: rest.slice(0, i) });
     out.push({ t: n, b: true, c: nameColor });
+    if (tags && x.tags?.[k]) out.push({ t: x.tags[k], sup: true, c: P.gen }); // badge sits on the name
     rest = rest.slice(i + n.length);
-  }
+  });
   if (rest) out.push({ t: rest });
-  if (x.tag && tags) out.push({ t: x.tag, sup: true, c: P.gen });
   return out;
 }
 // Several parts joined with ", " kept on the end of the previous part, so a line never starts with a comma
