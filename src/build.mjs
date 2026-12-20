@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const root = new URL('../', import.meta.url);
 const dist = new URL('dist/', root);
 // Production URL for absolute og:image links. Set SITE_URL in the Pages project env if it differs.
-const SITE_URL = (process.env.SITE_URL || 'https://poweredge.pages.dev').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://homelab-embed-poweredge.pages.dev').replace(/\/$/, '');
 
 // Discord dark theme palette
 const P = {

@@ -11,10 +11,11 @@ Static page for Cloudflare Pages that unfurls in Discord as a large dark-mode im
 ```sh
 npm ci
 npm run build                     # -> dist/
-SITE_URL=https://example.com npm run build   # absolute og:image base (default https://poweredge.pages.dev)
+SITE_URL=https://example.com npm run build   # absolute og:image base (default https://homelab-embed-poweredge.pages.dev)
 npm run preview                   # wrangler pages dev
 npm run deploy                    # wrangler pages deploy (direct upload)
 ```
 
-Cloudflare Pages (Git integration): build command `npm run build`, output `dist`, env `SITE_URL` = production URL.
+Cloudflare Pages project `homelab-embed-poweredge` (Git integration, production branch `poweredge`, previews off): build `npm run build`, output `dist`.
+Because `wrangler.toml` exists, Pages ignores dashboard env vars: change the default `SITE_URL` in `src/build.mjs` when the custom domain is added.
 Discord caches embeds; the `?v=` hash changes whenever the card changes, but an already-posted link keeps its old preview.

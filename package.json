@@ -5,7 +5,7 @@
   "scripts": {
     "build": "node src/build.mjs",
     "preview": "npm run build && npx wrangler pages dev dist",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name poweredge"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name homelab-embed-poweredge"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",
