@@ -238,11 +238,15 @@ function card() {
         h('div', { display: 'flex', width: 190, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.faint }, 'CODEC'),
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.green }, 'TO ENCODE, YOU NEED'),
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.link }, 'TO DECODE, YOU NEED')),
-      ...tableRows),
+      ...tableRows,
+      // notes sit in the free space under the table, as a bulleted list with hanging indent
+      h('div', { display: 'flex', flexDirection: 'column', gap: 8, marginTop: 22 },
+        ...C.notes.map((n) => h('div', { display: 'flex', gap: 10 },
+          h('div', { display: 'flex', fontSize: 18, color: P.faint }, '•'),
+          rich(n, { flex: 1, fontSize: 18, color: P.muted }, P.text))),
+        h('div', { display: 'flex', fontSize: 15, color: P.faint, marginTop: 4 }, `Data: ${C.meta.source.name} (${C.meta.source.license}).`))),
     panel({ width: 590 }, sectionTitle('Which platform is my CPU?', { marginBottom: 12 }), ...plat)),
-  panel({ gap: 6 },
-    ...C.notes.map((n) => rich(`•  ${n}`, { fontSize: 19, color: P.muted }, P.text)),
-    h('div', { display: 'flex', fontSize: 16, color: P.faint, marginTop: 6 }, `Data: ${C.meta.source.name} (${C.meta.source.license}).`)));
+  );
 }
 
 async function font(pkg, file) {
@@ -351,7 +355,7 @@ function page(imgVersion) {
   h3 .note{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px}
   sup.gen{color:${P.gen};font-weight:400;font-size:.68em;margin-left:2px;white-space:nowrap}
   li small .ff{display:inline-block;width:62px;color:var(--faint)}
-  .notes p{margin:0 0 6px;color:var(--muted)}.notes b{color:var(--text)}
+  ul.notes{list-style:disc;padding-left:20px;margin-top:16px;font-size:14px;color:var(--muted)}ul.notes li{border:0;padding:3px 0}ul.notes li::marker{color:var(--faint)}.notes b{color:var(--text)}
   details summary{cursor:pointer;font-weight:700}
   .scroll{overflow-x:auto;margin-top:12px}
   .matrix{font-size:13px}.matrix th,.matrix td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
@@ -379,14 +383,14 @@ function page(imgVersion) {
         <tbody>${ruleRows}
         </tbody>
       </table>
+      <ul class="notes">
+        ${C.notes.map((n) => `<li>${md2html(n)}</li>`).join('\n        ')}
+      </ul>
     </section>
     <section>
       <h2>Which platform is my CPU?</h2>${platList}
     </section>
   </div>
-  <section class="notes">
-    ${C.notes.map((n) => `<p>${md2html(n)}</p>`).join('\n    ')}
-  </section>
   <section>
     <details open>
       <summary>Full table by platform</summary>
