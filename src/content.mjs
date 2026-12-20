@@ -108,7 +108,7 @@ export const platforms = [
 
 export const notes = [
   '**10th\*** = Ice Lake laptop chips only (model ends in G, e.g. i7-1065G7). Other 10th gen chips are Comet Lake and follow the 7th gen rules.',
-  'No integrated graphics, no Quick Sync: Core **F** models and most Xeons need an Arc card instead. Only Xeon E3-12x5/12x6 and E-2xxx**G** models have graphics; multi-socket Xeons never do.',
+  'No integrated graphics, no Quick Sync: Core **F** models and most Xeons need an Arc card instead. Only Xeon E3-12x5/12x6 and E-2xxx**G** models have graphics; multi-socket Xeons never do. Quick Sync on these also depends on the motherboard: its chipset must enable the integrated graphics (e.g. C226, C236, C246).',
   'Up to Gemini Lake, HEVC and VP9 are 4:2:0 only. Panther Lake adds AV1 4:4:4.',
   'Some older chips get extra VP8/VP9 support on Linux through a hybrid (partly software) driver; it is not counted here.',
 ];
