@@ -61,25 +61,25 @@ export const headlines = [
 // with only one form factor the label is left out. Platforms with the same cpuGen are shown as one entry there.
 // A trailing * links to the first note.
 export const platforms = [
-  { id: 'snb', name: 'Sandy Bridge', short: 'Sandy Bridge', line: 'core', cpuGen: '2nd', gpu: '6', cpus: { desktop: 'i5-2500, i7-2600', server: 'Xeon E3 v1' },
+  { id: 'snb', name: 'Sandy Bridge', short: 'Sandy Bridge', line: 'core', cpuGen: '2nd', gpu: '6', cpus: { desktop: 'i5-2500, i7-2600', server: 'Xeon E3-1245, E3-1275' },
     s: { h264: 'full', mpeg2: 'dec', vc1: 'dec' } },
-  { id: 'ivb', name: 'Ivy Bridge', short: 'Ivy Bridge', line: 'core', cpuGen: '3rd', gpu: '7', cpus: { desktop: 'i5-3470, i7-3770', server: 'Xeon E3 v2' },
+  { id: 'ivb', name: 'Ivy Bridge', short: 'Ivy Bridge', line: 'core', cpuGen: '3rd', gpu: '7', cpus: { desktop: 'i5-3470, i7-3770', server: 'Xeon E3-1245 v2, E3-1275 v2' },
     s: { h264: 'full', mpeg2: 'full', vc1: 'dec', jpeg: 'dec' } },
-  { id: 'hsw', name: 'Haswell', short: 'Haswell', line: 'core', cpuGen: '4th', gpu: '7.5', cpus: { desktop: 'i5-4570, i7-4770', server: 'Xeon E3 v3' },
+  { id: 'hsw', name: 'Haswell', short: 'Haswell', line: 'core', cpuGen: '4th', gpu: '7.5', cpus: { desktop: 'i5-4570, i7-4770', server: 'Xeon E3-1245 v3, E3-1275 v3' },
     s: { h264: 'full', mpeg2: 'full', vc1: 'dec', jpeg: 'dec', vp8: 'hyb' } },
   { id: 'hswr', name: 'Haswell Refresh', short: 'Haswell Refresh', line: 'core', cpuGen: '4th', gpu: '7.5', cpus: { desktop: 'i5-4590, i7-4790' },
     s: { h264: 'full', vp9_8: 'hyb', mpeg2: 'full', vc1: 'dec', jpeg: 'dec', vp8: 'hyb' } },
-  { id: 'bdw', name: 'Broadwell', short: 'Broadwell', line: 'core', cpuGen: '5th', gpu: '8', cpus: { mobile: 'i5-5200U, i7-5500U', server: 'Xeon E3 v4' },
+  { id: 'bdw', name: 'Broadwell', short: 'Broadwell', line: 'core', cpuGen: '5th', gpu: '8', cpus: { mobile: 'i5-5200U, i7-5500U', server: 'Xeon E3-1265L v4, E3-1285 v4' },
     s: { h264: 'full', vp9_8: 'hyb', mpeg2: 'full', vc1: 'dec', jpeg: 'dec', vp8: 'dec' } },
-  { id: 'skl', name: 'Skylake', short: 'Skylake', line: 'core', cpuGen: '6th', gpu: '9', cpus: { desktop: 'i5-6500, i7-6700', server: 'Xeon E3 v5' },
+  { id: 'skl', name: 'Skylake', short: 'Skylake', line: 'core', cpuGen: '6th', gpu: '9', cpus: { desktop: 'i5-6500, i7-6700', server: 'Xeon E3-1245 v5, E3-1275 v5' },
     s: { h264: 'full', hevc8: 'full', vp9_8: 'hyb', mpeg2: 'full', vc1: 'dec', jpeg: 'full', vp8: 'full' } },
-  { id: 'kbl', name: 'Kaby / Coffee / Comet / Whiskey Lake', short: 'Kaby Lake', line: 'core', cpuGen: '7th–10th', gpu: '9.5', cpus: { desktop: 'i5-7500, i5-8500, i5-10400', server: 'Xeon E3 v6, E-2100, E-2200' },
+  { id: 'kbl', name: 'Kaby / Coffee / Comet / Whiskey Lake', short: 'Kaby Lake', line: 'core', cpuGen: '7th–10th', gpu: '9.5', cpus: { desktop: 'i5-7500, i5-8500, i5-10400', server: 'Xeon E3-1245 v6, E-2146G, E-2246G' },
     s: { h264: 'full', hevc8: 'full', hevc10: 'full', vp9_8: 'dec', vp9_10: 'dec', mpeg2: 'full', vc1: 'dec', jpeg: 'full', vp8: 'full' } },
   { id: 'icl', name: 'Ice Lake', short: 'Ice Lake', line: 'core', cpuGen: '10th*', gpu: '11', cpus: { mobile: 'i5-1035G1, i7-1065G7' },
     s: { h264: 'full', hevc8: 'full', hevc10: 'full', vp9_8: 'full', vp9_10: 'full', mpeg2: 'full', vc1: 'dec', jpeg: 'full', vp8: 'full' } },
   { id: 'tgl', name: 'Tiger Lake', short: 'Tiger Lake', line: 'core', cpuGen: '11th', gpu: '12 (Xe)', cpus: { mobile: 'i5-1135G7, i7-1165G7' },
     s: { h264: 'full', hevc8: 'full', hevc10: 'full', hevc12: 'full', vp9_8: 'full', vp9_10: 'full', vp9_12: 'dec', av1: 'dec', mpeg2: 'full', vc1: 'dec', jpeg: 'full', vp8: 'dec' } },
-  { id: 'rkl', name: 'Rocket Lake', short: 'Rocket Lake', line: 'core', cpuGen: '11th', gpu: '12 (Xe)', cpus: { desktop: 'i5-11400, i7-11700', server: 'Xeon E-2300' },
+  { id: 'rkl', name: 'Rocket Lake', short: 'Rocket Lake', line: 'core', cpuGen: '11th', gpu: '12 (Xe)', cpus: { desktop: 'i5-11400, i7-11700', server: 'Xeon E-2356G, E-2388G' },
     s: { h264: 'full', hevc8: 'full', hevc10: 'full', hevc12: 'full', vp9_8: 'full', vp9_10: 'full', vp9_12: 'dec', av1: 'dec', mpeg2: 'full', vc1: 'dec', jpeg: 'full' } },
   { id: 'adl', name: 'Alder Lake / Raptor Lake', short: 'Alder/Raptor Lake', line: 'core', cpuGen: '12th–14th', gpu: '12.2', cpus: { desktop: 'i5-12500, i5-13500, i5-14500', mini: 'N100, N150, N305' },
     s: { h264: 'full', hevc8: 'full', hevc10: 'full', hevc12: 'full', vp9_8: 'full', vp9_10: 'full', vp9_12: 'dec', av1: 'dec', mpeg2: 'full', vc1: 'dec', jpeg: 'full' } },
@@ -105,7 +105,7 @@ export const platforms = [
 
 export const notes = [
   '**10th\*** = Ice Lake laptop chips only (model ends in G, e.g. i7-1065G7). Other 10th gen chips are Comet Lake and follow the 7th gen rules.',
-  'No integrated graphics, no Quick Sync: Core **F** models and most Xeons (every multi-socket Xeon) need an Arc card instead.',
+  'No integrated graphics, no Quick Sync: Core **F** models and most Xeons need an Arc card instead. Only Xeon E3-12x5/12x6 and E-2xxx**G** models have graphics; multi-socket Xeons never do.',
   'Up to Gemini Lake, HEVC and VP9 are 4:2:0 only. Panther Lake adds AV1 4:4:4.',
   'Some older chips get extra VP8/VP9 support on Linux through a hybrid (partly software) driver; it is not counted here.',
 ];

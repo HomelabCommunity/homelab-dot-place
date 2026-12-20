@@ -214,7 +214,7 @@ function card() {
     }
   }
   return h('div', {
-    display: 'flex', flexDirection: 'column', width: 1600, background: P.bg, color: P.text,
+    display: 'flex', flexDirection: 'column', width: 1720, background: P.bg, color: P.text,
     fontFamily: 'Inter', padding: 44, gap: 24, boxSizing: 'border-box',
   },
   h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderLeft: `8px solid ${P.blurple}`, paddingLeft: 22 },
@@ -234,7 +234,7 @@ function card() {
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.green }, 'TO ENCODE, YOU NEED'),
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.link }, 'TO DECODE, YOU NEED')),
       ...tableRows),
-    panel({ width: 470 }, sectionTitle('Which platform is my CPU?', { marginBottom: 12 }), ...plat)),
+    panel({ width: 590 }, sectionTitle('Which platform is my CPU?', { marginBottom: 12 }), ...plat)),
   panel({ gap: 6 },
     ...C.notes.map((n) => rich(`•  ${n}`, { fontSize: 19, color: P.muted }, P.text)),
     h('div', { display: 'flex', fontSize: 16, color: P.faint, marginTop: 6 }, `Data: ${C.meta.source.name} (${C.meta.source.license}).`)));
@@ -250,7 +250,7 @@ async function renderPng() {
     { name: 'Inter', data: await font('inter', 'inter-latin-800-normal.woff'), weight: 800 },
     { name: 'Mono', data: await font('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'), weight: 700 },
   ];
-  const svg = await satori(card(), { width: 1600, fonts });
+  const svg = await satori(card(), { width: 1720, fonts });
   return new Resvg(svg, { background: P.bg, fitTo: { mode: 'original' } }).render().asPng();
 }
 
@@ -310,7 +310,7 @@ function page(imgVersion) {
     --blurple:${P.blurple};--link:${P.link};--yellow:${P.yellow};--red:${P.red};--green:${P.green}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "gg sans","Noto Sans",Inter,system-ui,sans-serif}
-  main{max-width:1240px;margin:0 auto;padding:32px 20px 48px}
+  main{max-width:1340px;margin:0 auto;padding:32px 20px 48px}
   header{border-left:6px solid var(--blurple);padding-left:18px;margin-bottom:24px}
   h1{margin:0;font-size:clamp(28px,4vw,42px);font-weight:800}
   header p{margin:4px 0 0;color:var(--faint)}
@@ -320,7 +320,7 @@ function page(imgVersion) {
   .headlines{border-left:5px solid var(--green);display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:18px;color:var(--muted)}
   @media (max-width:800px){.headlines{grid-template-columns:1fr}}
   .headlines p{margin:0}.headlines small{display:block;color:var(--faint);font-size:14px}
-  .grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+  .grid{display:grid;grid-template-columns:1fr 440px;gap:20px;align-items:start}
   @media (max-width:950px){.grid{grid-template-columns:1fr}}
   table{width:100%;border-collapse:collapse}
   .rules th,.rules td{padding:8px 12px 8px 0;border-bottom:2px solid var(--line);text-align:left;vertical-align:baseline}

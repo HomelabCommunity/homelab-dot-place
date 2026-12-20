@@ -46,7 +46,7 @@ A static page plus a Discord embed image: for each video codec, the minimum Inte
 4. Map cells: `{{Yes}}` → `'full'`; `{{Partial|Decode}}` → `'dec'`; anything "on Linux only" (hybrid driver) → `'hyb'`; `{{No}}` → omit. Chroma limits and footnotes (4:2:0 only, "Encode 4:2:0 only") go in `notes`, not in `s`.
 5. Columns map to ids: MPEG-2 `mpeg2`, AVC 8/10-bit `h264`/`h264_10`, VC-1 `vc1`, JPEG `jpeg`, VP8 `vp8`, HEVC 8/10/12-bit `hevc8`/`hevc10`/`hevc12`, VP9 8/10/12-bit `vp9_8`/`vp9_10`/`vp9_12`, AV1 `av1`, VVC `vvc`. Cantiga and Clarkdale/Arrandale are left out on purpose (pre-Quick Sync).
 6. Update `platforms`, the snapshot in `docs/wikipedia-table.wiki` (keep its header comment) and the `oldid` in `meta.source.url`.
-7. If a new platform appears, add example CPUs to `cpus` from Intel's own specs.
+7. If a new platform appears, add example CPUs to `cpus` from Intel's own specs. Only list models that have integrated graphics: for Xeons that means E3-12x5/12x6 or E-2xxxG, never series names.
 
 ## Build and check
 
@@ -55,7 +55,7 @@ npm ci
 npm run build
 ```
 
-- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1600 px wide and grows in height.
+- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1720 px wide and grows in height.
 - Satori gotchas: every element with children needs `display: 'flex'`; the padded root needs `boxSizing: 'border-box'`; the bundled Inter font is Latin-only, so emoji and symbols like ⚠ or ✓ won't render (`≈` is mapped to `~`).
 - Discord caches previews per URL. The `?v=<hash>` on `og:image` changes when the image changes, but already-posted links keep the old preview.
 
