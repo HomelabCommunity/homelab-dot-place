@@ -30,7 +30,9 @@ A static page plus a Discord embed image: for each video codec, the minimum Inte
 - **Edit data, not prose.** The encode/decode sentences and headlines are generated from `platforms[].s` by `rule()` in `build.mjs`. Never hard-code a platform name into a sentence.
 - Keep `platforms` **oldest first within each `line`** (`core`, `low`, `arc`); `rule()` relies on that order.
 - Support values: `'full'` (encode + decode), `'dec'` (decode only), `'hyb'` (Linux hybrid only, treated as unsupported), or leave the codec out.
-- `SITE_URL` default in `build.mjs` is the production URL. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists, so change the default there if the domain changes.
+- `cpuGen` (Core line only) drives the yellow generation badges, both in the sentences (`genTag()` in `build.mjs`) and in "Which platform is my CPU?". Keep it on every Core platform. `gpu` is the graphics generation: never show it as if it were the CPU generation.
+- Colours are fixed in `P` in `build.mjs`: encode = green, decode = blue (`link`), CPU generation = yellow (`gen`), sub-section headers = pink (`section`). Keep the headlines' "encode"/"decode" words in the same colours as the table.
+- `PROD_URL` in `build.mjs` is the production URL. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists, so change the default there if the domain changes.
 - Keep `meta.source.url` pointing at the exact Wikipedia revision (`oldid`) the data matches, and keep the CC BY-SA attribution on the page and image.
 
 ## Refreshing from Wikipedia
