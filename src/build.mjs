@@ -80,6 +80,29 @@ const rules = C.codecs.map((c) => ({
 }));
 const R = Object.fromEntries(rules.map((r) => [r.id, r]));
 
+// Merge neighbouring rows of the same codec family (e.g. "VP9 8-bit" + "VP9 10-bit" -> "VP9 8/10-bit") when Core and Arc
+// requirements match for both encode and decode. A low-power difference is kept inline: "Apollo Lake or newer (10-bit: Gemini Lake or newer)".
+const family = (r) => r.name.match(/^(.*) (\d+)-bit$/);
+const same = (a, b) => (a?.text ?? '') === (b?.text ?? '');
+function mergeRows(list) {
+  const out = [];
+  for (const r of list) {
+    const prev = out.at(-1), f = family(r), pf = prev && (prev.fam ?? family(prev));
+    if (prev && f && pf && f[1] === pf[1] && !r.group
+        && ['encode', 'decode'].every((cap) => ['core', 'arc'].every((l) => same(prev[cap][l], r[cap][l])))) {
+      const bits = [...(prev.bits ?? [pf[2]]), f[2]];
+      const merged = { ...prev, fam: pf, bits, name: `${f[1]} ${bits.join('/')}-bit` };
+      for (const cap of ['encode', 'decode']) {
+        const a = prev[cap].low, b = r[cap].low;
+        merged[cap] = { ...prev[cap], low: same(a, b) ? a : { text: `${a ? a.text : 'none'} (${f[2]}-bit: ${b ? b.text : 'none'})` } };
+      }
+      out[out.length - 1] = merged;
+    } else out.push(r);
+  }
+  return out;
+}
+const rows = mergeRows(rules);
+
 const CAP = { encode: P.green, decode: P.link };
 // A rule part as styled segments: platform names bold, then the CPU generation tag
 function partSegs(x, nameColor) {
@@ -141,10 +164,10 @@ function cell(r, cap) {
 }
 
 function card() {
-  const rows = [];
-  for (const r of rules) {
-    if (r.group) rows.push(groupTitle(r.group, '20px 0 6px'));
-    rows.push(h('div', { display: 'flex', alignItems: 'baseline', gap: 18, padding: '9px 0', borderBottom: `2px solid ${P.line}` },
+  const tableRows = [];
+  for (const r of rows) {
+    if (r.group) tableRows.push(groupTitle(r.group, '20px 0 6px'));
+    tableRows.push(h('div', { display: 'flex', alignItems: 'baseline', gap: 18, padding: '9px 0', borderBottom: `2px solid ${P.line}` },
       h('div', { display: 'flex', width: 190, fontSize: 22, fontWeight: 800, color: P.text }, r.name),
       cell(r, 'encode'), cell(r, 'decode')));
   }
@@ -179,7 +202,7 @@ function card() {
         h('div', { display: 'flex', width: 190, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.faint }, 'CODEC'),
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.green }, 'TO ENCODE, YOU NEED'),
         h('div', { display: 'flex', flex: 1, fontSize: 18, fontWeight: 800, letterSpacing: 2, color: P.link }, 'TO DECODE, YOU NEED')),
-      ...rows),
+      ...tableRows),
     panel({ width: 470 }, sectionTitle('Which platform is my CPU?', { marginBottom: 12 }), ...plat)),
   panel({ gap: 6 },
     ...C.notes.map((n) => rich(`•  ${n}`, { fontSize: 19, color: P.muted }, P.text)),
@@ -214,7 +237,7 @@ function page(imgVersion) {
     const main = x.core ? segHtml(joinParts(x.core.parts, CAP[cap])) : 'No Core CPU';
     return `<td><span class="main ${cap}">${main}</span>${extras ? `<small>${extras}</small>` : ''}</td>`;
   };
-  const ruleRows = rules.map((r) => `${r.group ? `
+  const ruleRows = rows.map((r) => `${r.group ? `
         <tr class="group"><td colspan="3">${esc(r.group)}</td></tr>` : ''}
         <tr><th>${esc(r.name)}</th>${cellHtml(r, 'encode')}${cellHtml(r, 'decode')}</tr>`).join('');
   const platList = Object.entries(C.lines).map(([line, label]) => `
