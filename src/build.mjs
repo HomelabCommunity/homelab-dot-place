@@ -196,7 +196,6 @@ function page(imgVersion) {
   td.sock{color:var(--yellow);font-weight:700}
   .variants td:nth-child(2){color:var(--muted);font-weight:400;white-space:normal}
   .ram td.code{font-size:20px}
-  footer{color:var(--faint);font-size:14px}
   a{color:var(--link)}
 </style>
 </head>
@@ -205,6 +204,7 @@ function page(imgVersion) {
   <header>
     <h1>${esc(C.meta.title)}</h1>
     <p>${md2html(tagline)}</p>
+    <p>View this page <a href="card.png">as an image</a></p>
   </header>
   <div class="grid">
     <div>
@@ -239,7 +239,6 @@ function page(imgVersion) {
       </section>
     </div>
   </div>
-  <footer><a href="card.png">Image version</a> · <a href="discord.md">Discord message version</a></footer>
 </main>
 </body>
 </html>
