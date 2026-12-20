@@ -371,6 +371,8 @@ function page(imgVersion) {
   .scroll{overflow-x:auto;margin-top:12px}
   .matrix{font-size:13px}.matrix th,.matrix td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
   .matrix tr th:first-child{text-align:left}
+  /* every other codec column shaded (codecs start at column 4), so a column is easy to follow */
+  .matrix tr>:nth-child(2n+5){background:rgba(255,255,255,.045)}
   .matrix .cpugen{color:${P.gen};font-weight:700}
   .matrix .full{color:var(--green);font-weight:700}.matrix .dec{color:var(--link);font-weight:700}.matrix .hyb,.matrix .no{color:var(--faint)}
   .src{color:var(--faint);font-size:14px}
