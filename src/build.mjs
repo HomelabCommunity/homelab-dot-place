@@ -138,8 +138,9 @@ function partSegs(x, nameColor, tags = true) {
   return out;
 }
 // Several parts joined with ", " kept on the end of the previous part, so a line never starts with a comma
+// Each part keeps its segments together (`part` id): a range like "Tiger Lake 11th – Alder/Raptor Lake 14th" never wraps inside.
 const joinParts = (parts, nameColor, tags = true) => parts.flatMap((p, i) => {
-  const out = partSegs(p, nameColor, tags);
+  const out = partSegs(p, nameColor, tags).map((x) => ({ ...x, part: i }));
   if (i < parts.length - 1) out.at(-1).t += ', ';
   return out;
 });
@@ -166,11 +167,12 @@ const rich = (s, style = {}, boldColor = P.text) =>
 function segText(list, style = {}) {
   const words = [];
   for (const x of list) {
-    const parts = x.sup ? [x.t] : x.t.split(/(?<= )/);
+    const parts = x.sup || x.part !== undefined ? [x.t] : x.t.split(/(?<= )/);
     for (const w of parts) {
       const span = h('span', { whiteSpace: 'pre', ...(x.b ? { fontWeight: 800 } : {}), ...(x.c ? { color: x.c } : {}), ...(x.sup ? SUP : {}) }, w);
       const prev = words.at(-1);
-      if (prev && !/\s$/.test(prev.text)) { prev.spans.push(span); prev.text += w; } else words.push({ spans: [span], text: w });
+      const glue = prev && (!/\s$/.test(prev.text) || (x.part !== undefined && x.part === prev.part));
+      if (glue) { prev.spans.push(span); prev.text += w; } else words.push({ spans: [span], text: w, part: x.part });
     }
   }
   return h('div', { display: 'flex', flexWrap: 'wrap', ...style },
@@ -214,7 +216,7 @@ function card() {
     }
   }
   return h('div', {
-    display: 'flex', flexDirection: 'column', width: 1720, background: P.bg, color: P.text,
+    display: 'flex', flexDirection: 'column', width: 1960, background: P.bg, color: P.text,
     fontFamily: 'Inter', padding: 44, gap: 24, boxSizing: 'border-box',
   },
   h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderLeft: `8px solid ${P.blurple}`, paddingLeft: 22 },
@@ -224,7 +226,7 @@ function card() {
     h('div', { display: 'flex', fontSize: 20, color: P.faint }, SITE_URL.replace(/^https?:\/\//, ''))),
   // headlines
   panel({ flexDirection: 'row', flexWrap: 'wrap', gap: 14, borderLeft: `6px solid ${P.green}` },
-    ...headlines.map((x) => h('div', { display: 'flex', flexDirection: 'column', width: 710 },
+    ...headlines.map((x) => h('div', { display: 'flex', flexDirection: 'column', width: 850 },
       segText(x.segs, { fontSize: 25, color: P.muted }),
       x.aside && h('div', { display: 'flex', fontSize: 18, color: P.faint }, `(${x.aside})`)))),
   h('div', { display: 'flex', gap: 24 },
@@ -250,18 +252,27 @@ async function renderPng() {
     { name: 'Inter', data: await font('inter', 'inter-latin-800-normal.woff'), weight: 800 },
     { name: 'Mono', data: await font('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'), weight: 700 },
   ];
-  const svg = await satori(card(), { width: 1720, fonts });
+  const svg = await satori(card(), { width: 1960, fonts });
   return new Resvg(svg, { background: P.bg, fitTo: { mode: 'original' } }).render().asPng();
 }
 
 // ---------- index.html ----------
 function page(imgVersion) {
   const img = `${SITE_URL}/card.png?v=${imgVersion}`;
-  const segHtml = (list) => list.map((x) => {
+  const segHtml = (list) => {
+    const out = [];
+    list.forEach((x, i) => {
+      if (x.part !== undefined && list[i - 1]?.part !== x.part) out.push('<span class="part">');
+      out.push(segOne(x));
+      if (x.part !== undefined && list[i + 1]?.part !== x.part) out.push('</span>');
+    });
+    return out.join('');
+  };
+  const segOne = (x) => {
     const st = x.c ? ` style="color:${x.c}"` : '';
     if (x.sup) return `<sup class="gen">${esc(x.t)}</sup>`;
     return x.b ? `<b${st}>${esc(x.t)}</b>` : x.c ? `<span${st}>${esc(x.t)}</span>` : esc(x.t);
-  }).join('');
+  };
   const cellHtml = (r, cap) => {
     const x = r[cap];
     if (!x.core && !x.low && !x.arc) return '<td class="none">Not supported</td>';
@@ -310,7 +321,7 @@ function page(imgVersion) {
     --blurple:${P.blurple};--link:${P.link};--yellow:${P.yellow};--red:${P.red};--green:${P.green}}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "gg sans","Noto Sans",Inter,system-ui,sans-serif}
-  main{max-width:1340px;margin:0 auto;padding:32px 20px 48px}
+  main{max-width:1560px;margin:0 auto;padding:32px 20px 48px}
   header{border-left:6px solid var(--blurple);padding-left:18px;margin-bottom:24px}
   h1{margin:0;font-size:clamp(28px,4vw,42px);font-weight:800}
   header p{margin:4px 0 0;color:var(--faint)}
@@ -327,6 +338,7 @@ function page(imgVersion) {
   .rules thead th{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
   .rules thead th.encode{color:var(--green)}.rules thead th.decode{color:var(--link)}
   .rules tbody th{white-space:nowrap}
+  @media (min-width:1100px){.rules .part{white-space:nowrap}}
   .main{font-weight:700}.main.encode{color:var(--green)}.main.decode{color:var(--link)}
   .rules small{display:block;color:var(--muted);font-size:13px}
   .rules td.none{color:var(--faint)}
