@@ -47,6 +47,12 @@ export const variants = [
   { code: 'OEMR', note: 'Same server without Dell branding.' },
 ];
 
+// RAM generation by server generation
+export const ram = [
+  { gens: '13th – 15th Gen', type: 'DDR4' },
+  { gens: '16th Gen and newer', type: 'DDR5' },
+];
+
 export const amd = {
   rule: 'Models ending in **15** or **25** (R6515, R7525) have **AMD** CPUs.',
   warn: 'AVOID AMD versions of 13th Gen or older!',

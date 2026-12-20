@@ -25,6 +25,7 @@ Once merged, the site redeploys automatically in about a minute.
 | `naming` | The notes explaining the `X` digit and the `R` / `T` prefixes |
 | `models` | The R2X0 to R9X0 table |
 | `variants` | The XD / XS / XA / XR / OEMR list |
+| `ram` | The RAM compatibility list (DDR type per generation range) |
 | `amd` | The AMD model-number rule and the warning |
 
 ### Generations

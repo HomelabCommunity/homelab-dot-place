@@ -59,14 +59,14 @@ function card() {
   pill(g.price, TIER[g.tier])));
 
   const modelRows = C.models.map((m) => h('div', {
-    display: 'flex', alignItems: 'center', gap: 16, padding: '9px 0', borderBottom: `2px solid ${P.line}`, fontSize: 21,
+    display: 'flex', alignItems: 'baseline', gap: 16, padding: '9px 0', borderBottom: `2px solid ${P.line}`, fontSize: 21,
   },
-  h('div', { display: 'flex', width: 92, fontFamily: 'Mono', fontWeight: 700, fontSize: 24, color: P.link }, m.code),
+  h('div', { display: 'flex', width: 92, fontFamily: 'Mono', fontWeight: 700, fontSize: 22, color: P.link }, m.code),
   h('div', { display: 'flex', width: 74, fontWeight: 700, color: P.text }, m.size),
   h('div', { display: 'flex', width: 62, fontWeight: 700, color: P.yellow }, m.sockets),
   rich(m.note, { flex: 1, color: P.muted }, P.green)));
 
-  const variantRows = C.variants.map((v) => h('div', { display: 'flex', gap: 16, fontSize: 21, padding: '5px 0' },
+  const variantRows = C.variants.map((v) => h('div', { display: 'flex', alignItems: 'baseline', gap: 16, fontSize: 21, padding: '5px 0' },
     h('div', { display: 'flex', width: 120, fontFamily: 'Mono', fontWeight: 700, color: P.link }, v.code),
     h('div', { display: 'flex', flex: 1, color: P.muted }, v.note)));
 
@@ -81,13 +81,17 @@ function card() {
       h('div', { display: 'flex', fontSize: 22, color: P.faint }, linkText(tagline))),
     h('div', { display: 'flex', fontSize: 20, color: P.faint }, SITE_URL.replace(/^https?:\/\//, ''))),
   h('div', { display: 'flex', gap: 28 },
-    // left: generations + AMD warning
+    // left: generations + AMD warning + RAM
     h('div', { display: 'flex', flexDirection: 'column', width: 740, gap: 24 },
       panel({}, sectionTitle('Generations: what to look for'), ...gens,
         rich(C.preGen, { fontSize: 21, color: P.faint, marginTop: 16 }, P.red)),
       panel({ border: `3px solid ${P.red}`, gap: 10 },
         rich(C.amd.rule, { fontSize: 22, color: P.text }, P.amd),
-        h('div', { display: 'flex', fontSize: 28, fontWeight: 800, color: P.red }, C.amd.warn.toUpperCase()))),
+        h('div', { display: 'flex', fontSize: 28, fontWeight: 800, color: P.red }, C.amd.warn.toUpperCase())),
+      panel({}, sectionTitle('RAM compatibility'),
+        ...C.ram.map((r) => h('div', { display: 'flex', alignItems: 'baseline', gap: 20, padding: '6px 0' },
+          h('div', { display: 'flex', width: 92, fontFamily: 'Mono', fontWeight: 700, fontSize: 28, color: P.link }, r.type),
+          h('div', { display: 'flex', fontSize: 24, fontWeight: 700, color: P.text }, r.gens))))),
     // right: naming + models + variants
     h('div', { display: 'flex', flexDirection: 'column', flex: 1, gap: 24 },
       panel({},
@@ -122,6 +126,7 @@ function discordMd() {
   for (const g of C.generations) {
     L.push(`- **${g.gen} Gen**: ${g.intel}${g.amd ? ` (AMD ${g.amd})` : ''}. *${g.price}.* ${g.note}`.trimEnd());
   }
+  L.push(`## RAM compatibility`, ...C.ram.map((r) => `- **${r.gens}**: ${r.type}`));
   L.push(`## Models: what they do`, ...C.naming.map((n) => `-# ${n}`), '```');
   for (const m of C.models) L.push(`${m.code} | ${m.size.padEnd(5)} ${m.sockets.padEnd(4)} | ${m.note.replace(/\*\*/g, '')}`);
   for (const v of C.variants) L.push(`${v.code.padEnd(8)} | ${v.note}`);
@@ -157,7 +162,7 @@ function page(imgVersion) {
 <meta property="og:description" content="${esc(ogDesc).replace(/\n/g, '&#10;')}">
 <meta property="og:image" content="${img}">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="${esc(C.meta.title)}: generations, model numbers and variants">
+<meta property="og:image:alt" content="${esc(C.meta.title)}: generations, RAM, model numbers and variants">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${img}">
 <link rel="alternate" type="text/markdown" href="discord.md" title="Discord message version">
@@ -184,12 +189,13 @@ function page(imgVersion) {
   .warn strong{display:block;color:var(--red);font-size:20px;font-weight:800;text-transform:uppercase}
   .naming p{margin:0 0 4px;color:var(--muted)}.naming b{color:var(--text)}
   table{width:100%;border-collapse:collapse;margin-top:10px}
-  td{padding:8px 10px 8px 0;border-bottom:2px solid var(--line);color:var(--muted);vertical-align:top}
+  td{padding:8px 10px 8px 0;border-bottom:2px solid var(--line);color:var(--muted);vertical-align:baseline}
   .naming td b{color:var(--green)}
   td.code{font:700 17px ui-monospace,"JetBrains Mono",Consolas,monospace;color:var(--link);white-space:nowrap}
   td:nth-child(2){color:var(--text);font-weight:700;white-space:nowrap}
   td.sock{color:var(--yellow);font-weight:700}
   .variants td:nth-child(2){color:var(--muted);font-weight:400;white-space:normal}
+  .ram td.code{font-size:20px}
   footer{color:var(--faint);font-size:14px}
   a{color:var(--link)}
 </style>
@@ -211,6 +217,12 @@ function page(imgVersion) {
       <section class="warn">
         <p>${md2html(C.amd.rule)}</p>
         <strong>⚠ ${esc(C.amd.warn)}</strong>
+      </section>
+      <section>
+        <h2>RAM compatibility</h2>
+        <table class="variants ram">${C.ram.map((r) => `
+        <tr><td class="code">${esc(r.type)}</td><td>${esc(r.gens)}</td></tr>`).join('')}
+        </table>
       </section>
     </div>
     <div>
