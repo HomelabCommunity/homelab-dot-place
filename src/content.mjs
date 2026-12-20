@@ -24,6 +24,9 @@ export const lines = {
   arc: 'Arc GPU',
 };
 
+// Extra text after a line's header in "Which platform is my CPU?" (shown as written, not upper-cased)
+export const lineNotes = { core: '(grouped by QSV generation)' };
+
 // Form-factor labels for `cpus`, in display order.
 export const formFactors = { desktop: 'Desktop', mobile: 'Mobile', mini: 'Mini PC', server: 'Server', tablet: 'Tablet', card: 'Card' };
 

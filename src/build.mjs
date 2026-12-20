@@ -206,7 +206,10 @@ function card() {
   }
   const plat = [];
   for (const [line, label] of Object.entries(C.lines)) {
-    plat.push(groupTitle(label, plat.length ? '16px 0 4px' : '0 0 4px'));
+    const title = groupTitle(label, plat.length ? '16px 0 4px' : '0 0 4px');
+    const note = C.lineNotes?.[line];
+    plat.push(note ? h('div', { display: 'flex', alignItems: 'baseline', gap: 10 }, title,
+      h('div', { display: 'flex', fontSize: 18, fontWeight: 600, color: P.section }, note)) : title);
     for (const g of platformGroups(line)) {
       plat.push(h('div', { display: 'flex', flexDirection: 'column', padding: '5px 0', borderBottom: `2px solid ${P.line}` },
         segText([{ t: g.name, b: true, c: P.text }, ...(g.cpuGen ? [{ t: g.cpuGen, sup: true, c: P.gen }] : [])], { fontSize: 19 }),
@@ -284,7 +287,7 @@ function page(imgVersion) {
         <tr class="group"><td colspan="3">${esc(r.group)}</td></tr>` : ''}
         <tr><th>${esc(r.name)}</th>${cellHtml(r, 'encode')}${cellHtml(r, 'decode')}</tr>`).join('');
   const platList = Object.entries(C.lines).map(([line, label]) => `
-        <h3>${esc(label)}</h3>
+        <h3>${esc(label)}${C.lineNotes?.[line] ? ` <span class="note">${esc(C.lineNotes[line])}</span>` : ''}</h3>
         <ul>${platformGroups(line).map((g) => `
           <li><b>${esc(g.name)}</b>${g.cpuGen ? `<sup class="gen">${esc(g.cpuGen)}</sup>` : ''}${g.lines.map((l) => `
             <small>${l.label ? `<span class="ff">${esc(l.label)}</span>` : ''}${esc(l.models)}</small>`).join('')}</li>`).join('')}
@@ -345,6 +348,7 @@ function page(imgVersion) {
   .rules tr.group td{padding-top:20px;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${P.section}}
   ul{list-style:none;margin:0;padding:0}
   li{padding:5px 0;border-bottom:2px solid var(--line)}li small{display:block;color:var(--muted)}
+  h3 .note{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px}
   sup.gen{color:${P.gen};font-weight:400;font-size:.68em;margin-left:2px;white-space:nowrap}
   li small .ff{display:inline-block;width:62px;color:var(--faint)}
   .notes p{margin:0 0 6px;color:var(--muted)}.notes b{color:var(--text)}
