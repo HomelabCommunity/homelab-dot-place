@@ -3,10 +3,13 @@
 
 export const meta = {
   title: 'Dell PowerEdge Model Decoder',
-  tagline: 'An incomplete list. You can help by expanding it.',
-  description:
-    'Which PowerEdge generations are worth buying, and what R2x0–R9x0, XD, XS, XA and XR mean. ' +
+  repo: 'https://github.com/rebrch/homelab-discord-embeds',
+  // Discord markdown; [text](<url>) links. Plain-text forms are derived for the embed tags and the image.
+  description: [
+    'PowerEdge generations worth buying, and what the suffixes mean.',
     'Anything before 13th Gen is e-waste or retrolab material.',
+    'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/homelab-discord-embeds>)',
+  ],
 };
 
 // tier drives the colour: good | ok | pricey | expensive | new

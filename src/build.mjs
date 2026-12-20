@@ -25,7 +25,13 @@ const TIER = { good: P.green, ok: P.green, pricey: P.yellow, expensive: P.orange
 const segs = (s) => s.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
   .map((t) => (t.startsWith('**') ? { t: t.slice(2, -2), b: true } : { t, b: false }));
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const md2html = (s) => segs(s).map((x) => (x.b ? `<b>${esc(x.t)}</b>` : esc(x.t))).join('');
+const LINK = /\[([^\]]+)\]\(<?([^)>]+)>?\)/g;
+const linkText = (s) => s.replace(LINK, '$1');            // image: no URLs
+const linkPlain = (s) => s.replace(LINK, '$1: $2');       // OG tags: Discord shows embed descriptions as plain text
+const md2html = (s) => segs(s).map((x) => (x.b ? `<b>${esc(x.t)}</b>` : esc(x.t))).join('')
+  .replace(/\[([^\]]+)\]\(&lt;([^)]+?)&gt;\)/g, '<a href="$2">$1</a>');
+const tagline = C.meta.description[2];
+const ogDesc = C.meta.description.map(linkPlain).join('\n');
 
 // ---------- image (satori) ----------
 const glyph = (c) => (typeof c === 'string' ? c.replace(/≈/g, '~') : c);
@@ -72,7 +78,7 @@ function card() {
   h('div', { display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', borderLeft: `8px solid ${P.blurple}`, paddingLeft: 22 },
     h('div', { display: 'flex', flexDirection: 'column', gap: 6 },
       h('div', { display: 'flex', fontSize: 54, fontWeight: 800 }, C.meta.title),
-      h('div', { display: 'flex', fontSize: 22, color: P.faint }, C.meta.tagline)),
+      h('div', { display: 'flex', fontSize: 22, color: P.faint }, linkText(tagline))),
     h('div', { display: 'flex', fontSize: 20, color: P.faint }, SITE_URL.replace(/^https?:\/\//, ''))),
   h('div', { display: 'flex', gap: 28 },
     // left: generations + AMD warning
@@ -112,7 +118,7 @@ async function renderPng() {
 // ---------- discord.md (paste-able message, must stay < 2000 chars) ----------
 function discordMd() {
   const L = [];
-  L.push(`# __${C.meta.title}__`, `-# ${C.meta.tagline}`, `## Generations: what to look for`, `-# ${C.preGen}`);
+  L.push(`# __${C.meta.title}__`, `-# ${tagline}`, `## Generations: what to look for`, `-# ${C.preGen}`);
   for (const g of C.generations) {
     L.push(`- **${g.gen} Gen**: ${g.intel}${g.amd ? ` (AMD ${g.amd})` : ''}. *${g.price}.* ${g.note}`.trimEnd());
   }
@@ -142,13 +148,13 @@ function page(imgVersion) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(C.meta.title)}</title>
-<meta name="description" content="${esc(C.meta.description)}">
+<meta name="description" content="${esc(ogDesc).replace(/\n/g, '&#10;')}">
 <meta name="theme-color" content="${P.blurple}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PowerEdge Decoder">
 <meta property="og:url" content="${SITE_URL}/">
 <meta property="og:title" content="${esc(C.meta.title)}">
-<meta property="og:description" content="${esc(C.meta.description)}">
+<meta property="og:description" content="${esc(ogDesc).replace(/\n/g, '&#10;')}">
 <meta property="og:image" content="${img}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="${esc(C.meta.title)}: generations, model numbers and variants">
@@ -192,7 +198,7 @@ function page(imgVersion) {
 <main>
   <header>
     <h1>${esc(C.meta.title)}</h1>
-    <p>${esc(C.meta.tagline)}</p>
+    <p>${md2html(tagline)}</p>
   </header>
   <div class="grid">
     <div>
