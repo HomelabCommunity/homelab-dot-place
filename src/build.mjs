@@ -211,7 +211,7 @@ function cell(r, cap) {
     ...(x.core
       ? partLines(x.core.parts, color).map((l) => segText(l, { fontSize: 22, fontWeight: 700, color }))
       : [h('div', { display: 'flex', fontSize: 22, fontWeight: 700, color: P.faint }, 'No Core CPU')]),
-    ...(x.core?.why ?? []).map((w) => h('div', { display: 'flex', fontSize: 17, color: P.gen, opacity: 0.85 }, w)),
+    ...(x.core?.why ?? []).map((w) => h('div', { display: 'flex', fontSize: 17, color: P.section }, w)),
     extra('Low-power', x.low), extra('Arc', x.arc));
 }
 
@@ -371,7 +371,7 @@ function page(imgVersion) {
   .rules small{display:block;color:var(--muted);font-size:13px}
   .rules small.x{display:flex}.rules small.x>span:first-child{white-space:pre}
   .rules td.none{color:var(--faint)}
-  .rules small.why{color:${P.gen};opacity:.85}
+  .rules small.why{color:${P.section}}
   .rules tr.group td{padding-top:20px;font-size:15px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:${P.section}}
   ul{list-style:none;margin:0;padding:0}
   li{padding:5px 0;border-bottom:2px solid var(--line)}li small{display:block;color:var(--muted)}
