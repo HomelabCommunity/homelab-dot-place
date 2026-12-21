@@ -13,5 +13,5 @@ npm ci                     # at the repo root
 npm run build -- poweredge   # writes dist/embed/poweredge/: index.html, card.png (the Discord image), discord.md (paste-able message)
 ```
 
-Part of [homelab.place](../../README.md): see the repo README for branches and deploys.
+Part of [homelab.place](../../README.md): see the repo [CONTRIBUTING.md](../../CONTRIBUTING.md) for branches and deploys.
 Discord caches link previews, so links that were already posted keep their old preview.

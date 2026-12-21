@@ -12,9 +12,9 @@ homelab.place: quick-reference material for homelabbers, one Cloudflare Pages si
 
 ## Branches and deploys
 
-- **`dev`**: all work goes here. Pushes deploy a preview (`dev.homelab-dot-place.pages.dev`).
-- **`main`**: the live site. Direct pushes are blocked: open a pull request from `dev` to `main`. Merging deploys in about a minute.
-- Never force-push or delete `main`.
+- **`dev`**: work on a short-lived branch and open a pull request to `dev`. Merging deploys a preview (`dev.homelab-dot-place.pages.dev`).
+- **`main`**: the live site. Open a pull request from `dev` to `main`. Merging deploys in about a minute.
+- Direct pushes, force-pushes and deletion are blocked on both. Merging needs the `build` check to pass (`.github/workflows/build.yml`: `npm ci && npm run build`). Merge to `main` only when the owner says so.
 
 ## Layout
 
@@ -27,12 +27,13 @@ homelab.place: quick-reference material for homelabbers, one Cloudflare Pages si
 | `embed/<name>/content.mjs` | The embed's content |
 | `embed/<name>/build.mjs` | Builds `dist/embed/<name>/`. Usually three lines calling `buildSimple()`; `minipc`, `poweredge` and `qsv` have custom layouts |
 | `embed/template/` | Starter embed for contributors to copy. Keep it minimal and `unlisted: true` |
+| `.github/workflows/build.yml` | The `build` check that pull requests to `dev` and `main` must pass |
 | `public/_headers` | Cloudflare Pages headers, copied into `dist/` |
 | `wrangler.toml` | Pages config (`pages_build_output_dir = "dist"`) |
 
 ## Rules
 
-- Content changes go in the embed's `content.mjs`. Read the embed's own `AGENTS.md` if it has one.
+- Content changes go in the embed's `content.mjs`, except `minipc`, whose figures are generated from a spreadsheet by `update.mjs`. Read the embed's own `AGENTS.md` if it has one.
 - Never hard-code the domain. URLs come from `embed()` in `lib/site.mjs`. Production and local builds use `PROD_URL`; Pages preview builds use `CF_PAGES_URL`, so a preview link shows the preview image. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists. `SITE_URL=... npm run build` overrides for local tests.
 - An embed's `meta.description` is the Discord description (one entry per line, plain text in Discord). The contribution line (`meta.contribute`, or the default "This list is not complete…" linking to the embed's folder) goes on the page and image, not in the description.
 - The docs portal https://docs.homelab.place (Homelab Guides, MkDocs) is a separate site and repo; it stays separate. This repo only links to it (`DOCS_URL` in `lib/site.mjs`).
@@ -57,4 +58,4 @@ npm run build -- <name>  # one embed + front page
 
 - Author as `rebrch <30938747+rebrch@users.noreply.github.com>`. **Never commit a personal email address**; the repo is public.
 - Add a `Co-Authored-By` trailer for the agent.
-- Commit and push to `dev`, then open a pull request to `main`. Don't force-push unless the owner asks.
+- Commit to a short-lived branch and open a pull request to `dev`, then one from `dev` to `main` to release. Don't force-push unless the owner asks.

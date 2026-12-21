@@ -13,7 +13,7 @@ npm ci                     # at the repo root
 npm run build -- qsv   # writes dist/embed/qsv/: index.html and card.png (the Discord image)
 ```
 
-Part of [homelab.place](../../README.md): see the repo README for branches and deploys.
+Part of [homelab.place](../../README.md): see the repo [CONTRIBUTING.md](../../CONTRIBUTING.md) for branches and deploys.
 Discord caches link previews, so links that were already posted keep their old preview.
 
 Data comes from [Wikipedia: Intel Quick Sync Video](https://en.wikipedia.org/wiki/Intel_Quick_Sync_Video#Hardware_decoding_and_encoding) (CC BY-SA 4.0). The table it was taken from is saved in [`docs/wikipedia-table.wiki`](docs/wikipedia-table.wiki).

@@ -33,12 +33,14 @@ Open `dist/embed/<name>/card.png` (the Discord image) and `dist/embed/<name>/ind
 
 ## Branches and deploys
 
-- **`dev`**: all work goes here. Pushes deploy a Cloudflare Pages preview.
-- **`main`**: the live site. It changes only through a pull request from `dev`; each merge deploys automatically.
+- **`dev`**: open pull requests against this branch. Each merge deploys a [preview](https://dev.homelab-dot-place.pages.dev).
+- **`main`**: the live site. It is updated by a pull request from `dev`; each merge deploys automatically.
+
+Both branches only accept pull requests that pass the `build` check, which runs `npm run build`. For contributors outside the HomelabCommunity organization, a maintainer has to approve the test run first. The check only catches a build that fails, so still look at the page and image yourself.
 
 ## Embed content
 
-All of an embed's text comes from its `content.mjs`: to fix or add information, edit that file. Embed-specific notes are in each folder's `CONTRIBUTING.md`, where there is one.
+An embed's text comes from its `content.mjs`: to fix or add information, edit that file. The exception is [Homelab Mini PCs](embed/minipc/CONTRIBUTING.md), whose figures come from DragonDrew's spreadsheet and are fixed there. Embed-specific notes are in each folder's `CONTRIBUTING.md`, where there is one.
 
 ### Fixing an existing embed
 

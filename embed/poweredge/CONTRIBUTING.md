@@ -13,7 +13,7 @@ All the text on the page, the Discord embed image and the Discord message comes 
    Then open `dist/embed/poweredge/card.png` (the Discord image) and `dist/embed/poweredge/index.html` (the page).
 3. Open a pull request against the **`dev`** branch. Say what you changed and, for factual changes, where it comes from.
 
-Once merged, the site redeploys automatically in about a minute.
+Once merged, it goes live with the next release from `dev` to `main`.
 
 ## What's in `content.mjs`
 
