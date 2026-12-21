@@ -40,6 +40,7 @@ homelab.place: quick-reference material for homelabbers, one Cloudflare Pages si
 - Changes to `lib/` affect every embed: rebuild everything and look at every `card.png`.
 - New embed: copy `embed/template/`, remove `unlisted`, add it to the table in `CONTRIBUTING.md`. The README stays a short overview of the whole site; embed details belong in `CONTRIBUTING.md`. Listed embeds appear on the home page and `/embed/` automatically.
 - New top-level section: add it to `NAV` in `lib/site.mjs` and build its page with `shell()` from `lib/pages.mjs`.
+- Content based on someone else's work keeps its license: credit it on the page and list it in `LICENSING.md`. Never mix Wikipedia (CC BY-SA) text into CC BY-NC-SA content.
 - Embed pages must keep `withNav(page, '/embed/')` so the nav bar stays on every page.
 
 ## Build and check

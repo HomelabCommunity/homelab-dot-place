@@ -21,3 +21,7 @@ Corrections, new embeds, new resources and ideas are all welcome. See [CONTRIBUT
 ## Maintenance
 
 This repo is managed with [Claude Code](https://claude.com/claude-code). Agentic updates, meaning changes made by AI coding agents on the owner's behalf, are authorized. Expect commits co-authored by Claude.
+
+## License
+
+Code is [MIT](LICENSE) and content is [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt), except content from Wikipedia and DragonDrew. See [LICENSING.md](LICENSING.md).
