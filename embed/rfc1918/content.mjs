@@ -27,7 +27,7 @@ export const sections = [
       ],
       rows: [
         ['10.0.0.0/8', R('10.0.0.0', '10.255.255.255'), '255.0.0.0', '16,777,216', 'The most room: 65,536 /24 subnets.'],
-        ['172.16.0.0/12', R('172.16.0.0', '172.31.255.255'), '255.240.0.0', '1,048,576', 'Only **172.16 – 172.31**, not all of 172.x. Docker uses 172.17+ by default.'],
+        ['172.16.0.0/12', R('172.16.0.0', '172.31.255.255'), '255.240.0.0', '1,048,576', 'Docker uses 172.17+ by default.'],
         ['192.168.0.0/16', R('192.168.0.0', '192.168.255.255'), '255.255.0.0', '65,536', 'Consumer routers usually default to 192.168.0.x or 192.168.1.x.'],
       ],
     },
@@ -50,15 +50,6 @@ export const sections = [
     },
   },
   {
-    title: 'Tips',
-    bullets: [
-      'Avoid **192.168.0.x, 192.168.1.x and 10.0.0.x** at home: they clash with hotel, office and friends\' networks when you VPN in.',
-      'Pick a **random second octet** in 10.0.0.0/8 instead (for example 10.37.x.x): another network you connect to is unlikely to use the same one.',
-      'A simple plan: **10.<random>.<VLAN>.0/24**, one /24 per VLAN with the VLAN ID as the third octet.',
-      'Private addresses aren\'t routed on the internet: you need NAT, a VPN or a tunnel to reach in or out.',
-    ],
-  },
-  {
     title: 'IPv6',
     table: {
       cols: [{ name: 'Block', kind: 'code', width: 150 }, { name: 'What it is' }],
@@ -67,6 +58,15 @@ export const sections = [
         ['fe80::/10', '**Link-local**: every interface has one.'],
       ],
     },
+  },
+  {
+    title: 'Tips',
+    bullets: [
+      'Avoid **192.168.0.x, 192.168.1.x and 10.0.0.x** at home: they clash with hotel, office and friends\' networks when you VPN in.',
+      'Pick a **random second octet** in 10.0.0.0/8 instead (for example 10.37.x.x): another network you connect to is unlikely to use the same one.',
+      'A simple plan: **10.<random>.<VLAN>.0/24**, one /24 per VLAN with the VLAN ID as the third octet.',
+      'Private addresses aren\'t routed on the internet: you need NAT, a VPN or a tunnel to reach in or out.',
+    ],
   },
   {
     title: 'Subnet sizes',
