@@ -6,7 +6,7 @@ The "you need X or newer" sentences are **worked out automatically** from the pl
 
 ## Quick start
 
-1. Fork [the repo](https://github.com/rebrch/homelab-dot-place) and edit `embed/qsv/content.mjs`. Editing in the GitHub web editor is fine.
+1. Fork [the repo](https://github.com/HomelabCommunity/homelab-dot-place) and edit `embed/qsv/content.mjs`. Editing in the GitHub web editor is fine.
 2. Optional: preview locally (Node 20+), from the repo root:
    ```sh
    npm ci
