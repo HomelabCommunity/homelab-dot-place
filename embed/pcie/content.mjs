@@ -7,34 +7,59 @@ export const meta = {
     'PCIe bandwidth per generation and lane count, and the slot each common homelab card needs.',
     'Click the image for quick info. Click the link to see full details.',
   ],
-  footer: 'GB/s per direction (PCIe is full duplex), after line encoding; real throughput is a little lower. Source: [Wikipedia: PCI Express](<https://en.wikipedia.org/wiki/PCI_Express>) (CC BY-SA 4.0).',
+  footer: 'GB/s = gigabytes per second, per direction (PCIe is full duplex), after encoding. Real throughput is a little lower because of protocol overhead. Source: [Wikipedia: PCI Express](<https://en.wikipedia.org/wiki/PCI_Express>) (CC BY-SA 4.0).',
   accent: '#57F287',
   width: 1600,
   split: [1, 1],
   pageWidth: 1200,
 };
 
-const gb = (s) => `${s} GB/s`;
+// Usable bandwidth per direction is worked out from the line rate and the encoding: GT/s × lanes × efficiency ÷ 8.
+// Edit `gens` and `encodings`; the speed table is generated from them.
+export const encodings = {
+  '8b/10b': { signal: 'NRZ', label: '8b/10b', eff: 8 / 10, usable: '80%' },
+  '128b/130b': { signal: 'NRZ', label: '128b/130b', eff: 128 / 130, usable: '~98.5%' },
+  flit: { signal: 'PAM4 (2 bits per symbol)', label: 'FLIT (242 of 256 bytes)', eff: 242 / 256, usable: '~94.5%' },
+};
+
+export const gens = [
+  { gen: '1.0', year: 2003, gt: 2.5, enc: '8b/10b', where: 'Pre-2007 boards.' },
+  { gen: '2.0', year: 2007, gt: 5, enc: '8b/10b', where: 'Older NICs and HBAs (Intel X520, LSI 9211).' },
+  { gen: '3.0', year: 2010, gt: 8, enc: '128b/130b', where: 'PowerEdge **12th–14th Gen**; Intel desktop to 10th Gen; AMD AM4 before Zen 2.' },
+  { gen: '4.0', year: 2017, gt: 16, enc: '128b/130b', where: 'PowerEdge **15th Gen**; Intel 11th Gen; AMD Zen 2 (X570) and EPYC Rome+.' },
+  { gen: '5.0', year: 2019, gt: 32, enc: '128b/130b', where: 'PowerEdge **16th Gen**; Intel 12th Gen+ (x16 slot); AMD AM5.' },
+  { gen: '6.0', year: 2022, gt: 64, enc: 'flit', where: 'Data centre only, newest platforms.' },
+  { gen: '7.0', year: 2025, gt: 128, enc: 'flit', where: 'Specification only.' },
+];
+
+const LANES = [1, 4, 8, 16];
+const usable = (g, lanes) => (g.gt * lanes * encodings[g.enc].eff) / 8; // GB/s per direction
+const fmt = (n) => `${n.toFixed(2)} GB/s`;
 
 export const sections = [
   {
-    title: 'Bandwidth per direction',
+    title: 'Link speed: usable bandwidth per direction',
     side: 'top',
     table: {
       cols: [
-        { name: 'Gen', kind: 'code', width: 90 }, { name: 'Rate', kind: 'key', width: 120 },
-        { name: 'x1', kind: 'num' }, { name: 'x4', kind: 'num' }, { name: 'x8', kind: 'num' }, { name: 'x16', kind: 'num' },
-        { name: 'Where you find it', grow: 2.6 },
+        { name: 'Gen', kind: 'code', width: 80 }, { name: 'Year', kind: 'text', width: 80 }, { name: 'Per lane', kind: 'key', width: 120 },
+        ...LANES.map((l) => ({ name: `x${l}`, kind: 'num', width: l === 16 ? 160 : 140 })),
+        { name: 'Where you find it', grow: 1 },
       ],
-      rows: [
-        ['1.0', '2.5 GT/s', '0.25', '1', '2', '4', 'Pre-2007 boards.'],
-        ['2.0', '5 GT/s', '0.5', '2', '4', '8', 'Older NICs and HBAs (Intel X520, LSI 9211).'],
-        ['3.0', '8 GT/s', '0.98', '3.9', '7.9', '15.8', 'PowerEdge **12th–14th Gen**; Intel desktop to 10th Gen; AMD AM4 before Zen 2.'],
-        ['4.0', '16 GT/s', '2', '7.9', '15.8', '31.5', 'PowerEdge **15th Gen**; Intel 11th Gen; AMD Zen 2 (X570) and EPYC Rome+.'],
-        ['5.0', '32 GT/s', '3.9', '15.8', '31.5', '63', 'PowerEdge **16th Gen**; Intel 12th Gen+ (x16 slot); AMD AM5.'],
-        ['6.0', '64 GT/s', '7.6', '30', '61', '121', 'Data centre only, newest platforms.'],
-        ['7.0', '128 GT/s', '15', '61', '121', '242', 'Specification only (2025).'],
-      ].map(([g, r, ...rest]) => [g, r, ...rest.slice(0, 4).map(gb), rest[4]]),
+      rows: gens.map((g) => [g.gen, String(g.year), `${g.gt} GT/s`, ...LANES.map((l) => fmt(usable(g, l))), g.where]),
+    },
+  },
+  {
+    title: 'Encoding overhead',
+    side: 'right',
+    text: 'Part of every transfer is encoding, not data. **Usable GB/s = GT/s × lanes × usable share ÷ 8**. Figures above already include it.',
+    table: {
+      cols: [{ name: 'Version', kind: 'code', width: 190 }, { name: 'Encoding' }, { name: 'Usable', kind: 'good', width: 90, align: 'right' }],
+      rows: Object.entries(encodings).map(([id, e]) => [
+        gens.filter((g) => g.enc === id).map((g) => g.gen).join(' / '),
+        `**${e.label}**, ${e.signal}`,
+        e.usable,
+      ]),
     },
   },
   {
