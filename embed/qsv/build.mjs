@@ -1,34 +1,20 @@
-// Builds dist/: index.html (with Discord/OpenGraph embed tags) and card.png (the dark-mode image Discord shows).
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
-import satori from 'satori';
-import { Resvg } from '@resvg/resvg-js';
+// Builds dist/embed/qsv/: index.html (with Discord/OpenGraph embed tags) and card.png (the dark-mode image Discord shows).
+import { P as BASE, esc, embed, renderPng, version, writeOut } from '../../lib/site.mjs';
 import * as C from './content.mjs';
 
-const require = createRequire(import.meta.url);
-const root = new URL('../', import.meta.url);
-const dist = new URL('dist/', root);
-// Absolute base for og:image. Production (branch main) and local builds use PROD_URL. Pages preview builds (branch dev)
-// use their own deployment URL, so a dev link previews the dev image. Dashboard env vars are ignored because wrangler.toml exists.
-const PROD_URL = 'https://qsv.embed.homelab.place';
-const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main' ? process.env.CF_PAGES_URL : '';
-const SITE_URL = (process.env.SITE_URL || preview || PROD_URL).replace(/\/$/, '');
+const E = embed(import.meta.url);
+const SITE_URL = E.url.replace(/\/$/, ''); // https://homelab.place/embed/qsv
 
-// Discord dark theme palette
+// Discord dark theme palette (lib/site.mjs) plus this embed's roles
 const P = {
-  bg: '#313338', panel: '#2B2D31', line: '#1E1F22',
-  text: '#F2F3F5', muted: '#B5BAC1', faint: '#949BA4',
-  blurple: '#5865F2', link: '#A5ACFF',
+  ...BASE,
   gen: '#FEE75C',     // CPU generation tags ("7th+")
   section: '#F47FB0', // sub-section headers (Core, Low-power, Arc GPU, Less common)
-  green: '#57F287', yellow: '#FEE75C', orange: '#F0B232', red: '#FF6B6E',
 };
 
 // ---------- markup helpers ----------
 const segs = (s) => s.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
   .map((t) => (t.startsWith('**') ? { t: t.slice(2, -2), b: true } : { t, b: false }));
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const LINK = /\[([^\]]+)\]\(<?([^)>]+)>?\)/g;
 const linkText = (s) => s.replace(LINK, '$1');
 const linkPlain = (s) => s.replace(LINK, '$1: $2');
@@ -245,7 +231,7 @@ function card() {
     h('div', { display: 'flex', flexDirection: 'column', gap: 6 },
       h('div', { display: 'flex', fontSize: 54, fontWeight: 800 }, C.meta.title),
       h('div', { display: 'flex', fontSize: 22, color: P.faint }, `${linkText(tagline)}. ${C.meta.imageNote}`)),
-    h('div', { display: 'flex', fontSize: 20, color: P.faint }, SITE_URL.replace(/^https?:\/\//, ''))),
+    h('div', { display: 'flex', fontSize: 20, color: P.faint }, E.display)),
   // headlines
   panel({ flexDirection: 'row', flexWrap: 'wrap', gap: 14, borderLeft: `6px solid ${P.green}` },
     ...headlines.map((x) => h('div', { display: 'flex', flexDirection: 'column', width: 790 },
@@ -266,20 +252,6 @@ function card() {
         h('div', { display: 'flex', fontSize: 15, color: P.faint, marginTop: 4 }, `Data: ${C.meta.source.name} (${C.meta.source.license}).`))),
     panel({ width: 515 }, sectionTitle('Which platform is my CPU?', { marginBottom: 12 }), ...plat)),
   );
-}
-
-async function font(pkg, file) {
-  return readFile(require.resolve(`@fontsource/${pkg}/files/${file}`));
-}
-async function renderPng() {
-  const fonts = [
-    { name: 'Inter', data: await font('inter', 'inter-latin-400-normal.woff'), weight: 400 },
-    { name: 'Inter', data: await font('inter', 'inter-latin-700-normal.woff'), weight: 700 },
-    { name: 'Inter', data: await font('inter', 'inter-latin-800-normal.woff'), weight: 800 },
-    { name: 'Mono', data: await font('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'), weight: 700 },
-  ];
-  const svg = await satori(card(), { width: 1800, fonts });
-  return new Resvg(svg, { background: P.bg, fitTo: { mode: 'original' } }).render().asPng();
 }
 
 // ---------- index.html ----------
@@ -336,7 +308,7 @@ function page(imgVersion) {
 <meta name="theme-color" content="${P.blurple}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quick Sync Decoder">
-<meta property="og:url" content="${SITE_URL}/">
+<meta property="og:url" content="${E.url}">
 <meta property="og:title" content="${esc(C.meta.title)}">
 <meta property="og:description" content="${esc(ogDesc).replace(/\n/g, '&#10;')}">
 <meta property="og:image" content="${img}">
@@ -437,12 +409,7 @@ function page(imgVersion) {
 `;
 }
 
-await mkdir(dist, { recursive: true });
-const png = await renderPng();
-const ver = createHash('sha256').update(png).digest('hex').slice(0, 10);
-await Promise.all([
-  writeFile(new URL('card.png', dist), png),
-  writeFile(new URL('index.html', dist), page(ver)),
-  copyFile(new URL('public/_headers', root), new URL('_headers', dist)),
-]);
-console.log(`dist/ built: card.png v=${ver} (${png.length} B), SITE_URL=${SITE_URL}`);
+const png = await renderPng(card(), 1800);
+const ver = version(png);
+await writeOut(E, { 'card.png': png, 'index.html': page(ver) });
+console.log(`${E.path}: card.png v=${ver} (${png.length} B), ${E.url}`);

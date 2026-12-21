@@ -1,50 +1,35 @@
 # AGENTS.md
 
-Instructions for AI coding agents updating this project. Agentic updates are authorized (see README).
+Instructions for AI coding agents updating this embed. Read the repo-level [AGENTS.md](../../AGENTS.md) first: branches, deploys, commits and shared build code are described there.
 
 ## What this is
 
 A static page plus a Discord embed image: a quick reference for buying used Dell PowerEdge servers (generations, model numbers, variants, RAM, AMD warning). The image (`card.png`) is what Discord shows; the page has the same content; `discord.md` is a paste-able Discord message version.
 
-Hosting: Cloudflare Pages project `discord-embed-poweredge`, Git integration.
-
-## Branches and deploys
-
-- Repo: `rebrch/discord-embed-poweredge`. One embed per repo; other embeds live in their own `discord-embed-*` repos.
-- **`dev`**: all work goes here. Pushes deploy a preview to https://dev.discord-embed-poweredge.pages.dev.
-- **`main`**: the live site, https://poweredge.embed.homelab.place. Direct pushes are blocked: open a pull request from `dev` to `main`. Merging deploys in about a minute.
-- Never force-push or delete `main`; the repo rules block both.
+Live at https://homelab.place/embed/poweredge/ (part of the homelab.place Pages project).
 
 ## Layout
 
 | Path | Purpose |
 |---|---|
-| `src/content.mjs` | All content |
-| `src/build.mjs` | Builds `dist/index.html`, `dist/card.png` (satori + resvg, no browser) and `dist/discord.md` |
+| `content.mjs` | All content |
+| `build.mjs` | Builds `dist/embed/poweredge/index.html`, `dist/embed/poweredge/card.png` (satori + resvg, no browser) and `dist/embed/poweredge/discord.md` |
 | `docs/original-input.md` | The owner's original text, verbatim. Don't edit. |
-| `public/_headers` | Cloudflare Pages headers, copied into `dist/` |
-| `wrangler.toml` | Pages config (`pages_build_output_dir = "dist"`) |
 
 ## Rules
 
-- Content changes go in `src/content.mjs` only. `**bold**` is the only inline markup; links only in `meta.description`, written `[text](<url>)`.
+- Content changes go in `content.mjs` only. `**bold**` is the only inline markup; links only in `meta.description`, written `[text](<url>)`.
 - `discord.md` must stay under 2000 characters (Discord's message limit). The build prints the count and warns.
-- `meta.description` is the text under the link in Discord: three lines, the last one the contribution link to this repo.
-- `PROD_URL` in `build.mjs` is the production URL. Cloudflare **ignores dashboard environment variables** because `wrangler.toml` exists, so change it there if the domain changes.
+- `meta.description` is the text under the link in Discord, one entry per line. `meta.contribute` is the contribution line on the page, the image and `discord.md` (not in the Discord description).
+- URLs come from `embed()` in `lib/site.mjs`; never hard-code the domain here.
 
 ## Build and check
 
 ```sh
-npm ci
-npm run build
+npm ci            # once, at the repo root
+npm run build -- poweredge
 ```
 
-- Look at `dist/card.png` after every change; the build doesn't check the layout. The image is 1600 px wide and grows in height.
+- Look at `dist/embed/poweredge/card.png` after every change; the build doesn't check the layout. The image is 1600 px wide and grows in height.
 - Satori gotchas: every element with children needs `display: 'flex'`; the padded root needs `boxSizing: 'border-box'`; the bundled Inter font is Latin-only, so emoji and symbols like ⚠ or ✓ won't render (`≈` is mapped to `~`).
 - Discord caches previews per URL. The `?v=<hash>` on `og:image` changes when the image changes, but already-posted links keep the old preview.
-
-## Commits
-
-- Author as `rebrch <30938747+rebrch@users.noreply.github.com>`. **Never commit a personal email address**; the repo is public.
-- Add a `Co-Authored-By` trailer for the agent.
-- Commit and push to `dev`, then open a pull request to `main`. Don't force-push unless the owner asks.

@@ -3,7 +3,7 @@
 
 export const meta = {
   title: 'Dell PowerEdge Model Decoder',
-  repo: 'https://github.com/rebrch/discord-embed-poweredge',
+  repo: 'https://github.com/rebrch/homelab-dot-place/tree/main/embed/poweredge',
   // Discord markdown; [text](<url>) links. Plain-text forms are derived for the embed tags and the image.
   // Discord embed description (og:description), one entry per line
   description: [
@@ -11,7 +11,7 @@ export const meta = {
     'Anything before 13th Gen is e-waste or retrolab material.',
   ],
   // Contribution line: under the title on the page, in the image and in discord.md (not in the embed description)
-  contribute: 'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/discord-embed-poweredge>)',
+  contribute: 'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/homelab-dot-place/tree/main/embed/poweredge>)',
 };
 
 // tier sets the colour (see CONTRIBUTING.md): good | pricey | expensive | new

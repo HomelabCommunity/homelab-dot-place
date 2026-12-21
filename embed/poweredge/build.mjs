@@ -1,33 +1,15 @@
-// Builds dist/: index.html (with Discord/OpenGraph embed tags), card.png (dark render), discord.md.
-import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
-import { createRequire } from 'node:module';
-import satori from 'satori';
-import { Resvg } from '@resvg/resvg-js';
+// Builds dist/embed/poweredge/: index.html (with Discord/OpenGraph embed tags), card.png (dark render), discord.md.
+import { P, esc, embed, renderPng, version, writeOut } from '../../lib/site.mjs';
 import * as C from './content.mjs';
 
-const require = createRequire(import.meta.url);
-const root = new URL('../', import.meta.url);
-const dist = new URL('dist/', root);
-// Absolute base for og:image. Production (branch main) and local builds use PROD_URL. Pages preview builds (branch dev)
-// use their own deployment URL, so a dev link previews the dev image. Dashboard env vars are ignored because wrangler.toml exists.
-const PROD_URL = 'https://poweredge.embed.homelab.place';
-const preview = process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== 'main' ? process.env.CF_PAGES_URL : '';
-const SITE_URL = (process.env.SITE_URL || preview || PROD_URL).replace(/\/$/, '');
+const E = embed(import.meta.url);
+const SITE_URL = E.url.replace(/\/$/, ''); // https://homelab.place/embed/poweredge
 
-// Discord dark theme palette
-const P = {
-  bg: '#313338', panel: '#2B2D31', line: '#1E1F22',
-  text: '#F2F3F5', muted: '#B5BAC1', faint: '#949BA4',
-  blurple: '#5865F2', link: '#A5ACFF',
-  green: '#57F287', yellow: '#FEE75C', orange: '#F0B232', red: '#FF6B6E', amd: '#FF8A65',
-};
 const TIER = { good: P.green, ok: P.green, pricey: P.yellow, expensive: P.orange, new: P.red };
 
 // **bold** -> [{t, b}]
 const segs = (s) => s.split(/(\*\*[^*]+\*\*)/).filter(Boolean)
   .map((t) => (t.startsWith('**') ? { t: t.slice(2, -2), b: true } : { t, b: false }));
-const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const LINK = /\[([^\]]+)\]\(<?([^)>]+)>?\)/g;
 const linkText = (s) => s.replace(LINK, '$1');            // image: no URLs
 const linkPlain = (s) => s.replace(LINK, '$1: $2');       // OG tags: Discord shows embed descriptions as plain text
@@ -82,7 +64,7 @@ function card() {
     h('div', { display: 'flex', flexDirection: 'column', gap: 6 },
       h('div', { display: 'flex', fontSize: 54, fontWeight: 800 }, C.meta.title),
       h('div', { display: 'flex', fontSize: 22, color: P.faint }, linkText(tagline))),
-    h('div', { display: 'flex', fontSize: 20, color: P.faint }, SITE_URL.replace(/^https?:\/\//, ''))),
+    h('div', { display: 'flex', fontSize: 20, color: P.faint }, E.display)),
   h('div', { display: 'flex', gap: 28 },
     // left: generations + AMD warning + RAM
     h('div', { display: 'flex', flexDirection: 'column', width: 740, gap: 24 },
@@ -103,23 +85,6 @@ function card() {
         h('div', { display: 'flex', height: 10 }),
         ...modelRows),
       panel({}, sectionTitle('Variants'), ...variantRows))));
-}
-
-async function font(pkg, file) {
-  return readFile(require.resolve(`@fontsource/${pkg}/files/${file}`));
-}
-
-async function renderPng() {
-  const fonts = [
-    { name: 'Inter', data: await font('inter', 'inter-latin-400-normal.woff'), weight: 400 },
-    { name: 'Inter', data: await font('inter', 'inter-latin-700-normal.woff'), weight: 700 },
-    { name: 'Inter', data: await font('inter', 'inter-latin-800-normal.woff'), weight: 800 },
-    { name: 'Mono', data: await font('jetbrains-mono', 'jetbrains-mono-latin-700-normal.woff'), weight: 700 },
-  ];
-  const svg = await satori(card(), {
-    width: 1600, fonts,
-  });
-  return new Resvg(svg, { background: P.bg, fitTo: { mode: 'original' } }).render().asPng();
 }
 
 // ---------- discord.md (paste-able message, must stay < 2000 chars) ----------
@@ -160,7 +125,7 @@ function page(imgVersion) {
 <meta name="theme-color" content="${P.blurple}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PowerEdge Decoder">
-<meta property="og:url" content="${SITE_URL}/">
+<meta property="og:url" content="${E.url}">
 <meta property="og:title" content="${esc(C.meta.title)}">
 <meta property="og:description" content="${esc(ogDesc).replace(/\n/g, '&#10;')}">
 <meta property="og:image" content="${img}">
@@ -248,14 +213,8 @@ function page(imgVersion) {
 `;
 }
 
-await mkdir(dist, { recursive: true });
-const png = await renderPng();
-const ver = createHash('sha256').update(png).digest('hex').slice(0, 10);
+const png = await renderPng(card(), 1600);
+const ver = version(png);
 const md = discordMd();
-await Promise.all([
-  writeFile(new URL('card.png', dist), png),
-  writeFile(new URL('index.html', dist), page(ver)),
-  writeFile(new URL('discord.md', dist), md),
-  copyFile(new URL('public/_headers', root), new URL('_headers', dist)),
-]);
-console.log(`dist/ built: card.png v=${ver} (${png.length} B), discord.md ${md.length} chars${md.length > 2000 ? ' (OVER Discord 2000 limit!)' : ''}, SITE_URL=${SITE_URL}`);
+await writeOut(E, { 'card.png': png, 'index.html': page(ver), 'discord.md': md });
+console.log(`${E.path}: card.png v=${ver} (${png.length} B), discord.md ${md.length} chars${md.length > 2000 ? ' (OVER Discord 2000 limit!)' : ''}, ${E.url}`);

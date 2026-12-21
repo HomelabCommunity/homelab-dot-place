@@ -4,14 +4,14 @@
 
 export const meta = {
   title: 'Intel Quick Sync: What Do You Need?',
-  repo: 'https://github.com/rebrch/discord-embed-qsv',
+  repo: 'https://github.com/rebrch/homelab-dot-place/tree/main/embed/qsv',
   // Discord embed description (og:description), one entry per line
   description: [
     'Minimum Intel CPU / Arc GPU needed to hardware encode/decode each codec.',
     'Click the image for quick info. Click the link to see full details and the chart.',
   ],
   // Contribution line: under the title on the page and in the image (not in the embed description)
-  contribute: 'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/discord-embed-qsv>)',
+  contribute: 'This list is not complete, you can help by [expanding it](<https://github.com/rebrch/homelab-dot-place/tree/main/embed/qsv>)',
   // Extra text after the contribution line, image only
   imageNote: 'See the main link and repo for details.',
   source: {

@@ -1,11 +1,11 @@
 {
-  "name": "poweredge-decoder",
+  "name": "homelab-dot-place",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node src/build.mjs",
+    "build": "node build.mjs",
     "preview": "npm run build && npx wrangler pages dev dist",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name discord-embed-poweredge"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name homelab-dot-place"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.2",

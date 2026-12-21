@@ -1,6 +1,6 @@
+/embed/:name/card.png
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
 /card.png
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
-/discord.md
-  Content-Type: text/markdown; charset=utf-8
-  Cache-Control: public, max-age=300

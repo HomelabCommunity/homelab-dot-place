@@ -1,18 +1,18 @@
 # Contributing
 
-Everything on the page and the Discord image comes from one file: [`src/content.mjs`](src/content.mjs).
+Everything on the page and the Discord image comes from one file: [`content.mjs`](content.mjs).
 
 The "you need X or newer" sentences are **worked out automatically** from the platform table. To change what they say, fix the table; don't edit the sentences.
 
 ## Quick start
 
-1. Fork the repo and edit `src/content.mjs`. Editing in the GitHub web editor is fine.
-2. Optional: preview locally (Node 20+):
+1. Fork [the repo](https://github.com/rebrch/homelab-dot-place) and edit `embed/qsv/content.mjs`. Editing in the GitHub web editor is fine.
+2. Optional: preview locally (Node 20+), from the repo root:
    ```sh
    npm ci
-   npm run build
+   npm run build -- qsv
    ```
-   Then open `dist/card.png` (the Discord image) and `dist/index.html` (the page).
+   Then open `dist/embed/qsv/card.png` (the Discord image) and `dist/embed/qsv/index.html` (the page).
 3. Open a pull request against the **`dev`** branch. Say what you changed and link a source: Intel's specs, the Intel media driver README, or Wikipedia.
 
 Once merged, the site redeploys automatically in about a minute.
