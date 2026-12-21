@@ -1,5 +1,5 @@
 // Builds dist/embed/qsv/: index.html (with Discord/OpenGraph embed tags) and card.png (the dark-mode image Discord shows).
-import { P as BASE, esc, embed, renderPng, version, writeOut } from '../../lib/site.mjs';
+import { P as BASE, esc, embed, renderPng, version, writeOut, withNav } from '../../lib/site.mjs';
 import * as C from './content.mjs';
 
 const E = embed(import.meta.url);
@@ -411,5 +411,5 @@ function page(imgVersion) {
 
 const png = await renderPng(card(), 1800);
 const ver = version(png);
-await writeOut(E, { 'card.png': png, 'index.html': page(ver) });
+await writeOut(E, { 'card.png': png, 'index.html': withNav(page(ver), '/embed/') });
 console.log(`${E.path}: card.png v=${ver} (${png.length} B), ${E.url}`);

@@ -1,5 +1,5 @@
 // Builds dist/embed/poweredge/: index.html (with Discord/OpenGraph embed tags), card.png (dark render), discord.md.
-import { P, esc, embed, renderPng, version, writeOut } from '../../lib/site.mjs';
+import { P, esc, embed, renderPng, version, writeOut, withNav } from '../../lib/site.mjs';
 import * as C from './content.mjs';
 
 const E = embed(import.meta.url);
@@ -216,5 +216,5 @@ function page(imgVersion) {
 const png = await renderPng(card(), 1600);
 const ver = version(png);
 const md = discordMd();
-await writeOut(E, { 'card.png': png, 'index.html': page(ver), 'discord.md': md });
+await writeOut(E, { 'card.png': png, 'index.html': withNav(page(ver), '/embed/'), 'discord.md': md });
 console.log(`${E.path}: card.png v=${ver} (${png.length} B), discord.md ${md.length} chars${md.length > 2000 ? ' (OVER Discord 2000 limit!)' : ''}, ${E.url}`);

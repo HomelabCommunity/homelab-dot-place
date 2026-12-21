@@ -1,11 +1,14 @@
 // Builds the whole site into dist/:
 //   dist/embed/<name>/   one folder per embed/<name>/build.mjs
-//   dist/index.html      homelab.place front page listing the embeds (+ its own card.png)
+//   dist/index.html      home page (+ card.png for its link preview)
+//   dist/embed/index.html  embeds index (+ card.png)
+//   dist/404.html        not-found page (without it, Pages serves the home page for unknown paths)
 //   dist/_headers        from public/
-// `npm run build -- qsv pcie` builds only those embeds (the front page and _headers are always rebuilt).
+// `npm run build -- qsv pcie` builds only those embeds (site pages and _headers are always rebuilt).
 import { readdir, copyFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { BASE_URL, REPO, root, dist } from './lib/site.mjs';
-import { buildSimple } from './lib/simple.mjs';
+import { renderCard } from './lib/simple.mjs';
+import { homePage, embedsPage, notFoundPage } from './lib/pages.mjs';
 
 const embedDir = new URL('embed/', root);
 const names = [];
@@ -21,46 +24,38 @@ for (const n of names) {
   await import(new URL(`${n}/build.mjs`, embedDir)); // each build writes dist/embed/<n>/ at import (top-level await)
 }
 
-// ---------- front page ----------
+// ---------- site pages ----------
 const embeds = [];
 for (const n of names) {
   const { meta } = await import(new URL(`${n}/content.mjs`, embedDir));
-  embeds.push({ name: n, meta });
+  if (!meta.unlisted) embeds.push({ name: n, meta });
 }
-const listed = embeds.filter((e) => !e.meta.unlisted);
-const home = {
-  meta: {
-    title: 'homelab.place',
-    description: [
-      'Quick-reference cards for homelab chats. Post a link in Discord and it shows as an image.',
-      ...listed.map((e) => `${e.name}: ${e.meta.title}`),
-    ],
-    contribute: `Post a link in Discord and it shows as an image. [Add or fix one](<${REPO}>).`,
-    width: 1400,
-    unlisted: true,
-  },
-  sections: [
-    {
-      title: 'Embeds',
-      table: {
-        cols: [{ name: 'Link', kind: 'code', width: 300 }, { name: 'What it shows', kind: 'key', width: 520 }, { name: 'Description' }],
-        rows: listed.map((e) => [`[/embed/${e.name}/](</embed/${e.name}/>)`, e.meta.title, e.meta.description[0]]),
-      },
-    },
-    {
-      title: 'Make your own',
-      bullets: [
-        `Copy **embed/template/** to **embed/<name>/**, edit its content.mjs, and open a pull request. It appears at homelab.place/embed/<name>/.`,
-      ],
-    },
-  ],
-};
-const E = { name: '', path: '/', url: `${BASE_URL}/`, display: BASE_URL.replace(/^https?:\/\//, ''), out: dist, repo: REPO };
-await buildSimple(E, home);
+const site = (path, out) => ({ name: '', path, url: BASE_URL + path, display: (BASE_URL + path).replace(/^https?:\/\//, '').replace(/\/$/, ''), out, repo: REPO });
 
-// /embed/ itself has no page: send it to the front page
-await mkdir(new URL('embed/', dist), { recursive: true });
-await writeFile(new URL('embed/index.html', dist),
-  '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=/"><link rel="canonical" href="/"><title>homelab.place</title><a href="/">homelab.place</a>\n');
-await copyFile(new URL('public/_headers', root), new URL('_headers', dist));
-console.log(`dist/ done: ${only.length ? only.join(', ') : names.join(', ')} + front page, base ${BASE_URL}`);
+// Link-preview images for the two site pages, drawn with the generic embed layout
+const homeE = site('/', dist);
+const home = await renderCard(homeE, {
+  meta: { title: 'homelab.place', contribute: 'Reference material for homelabbers.', width: 1400 },
+  sections: [{ title: 'Embeds: quick-reference cards for Discord', bullets: embeds.map((e) => `**${e.meta.title}**: ${e.meta.description[0]}`) }],
+});
+const listE = site('/embed/', new URL('embed/', dist));
+const list = await renderCard(listE, {
+  meta: { title: 'Embeds', contribute: 'Post any of these links in Discord and it shows as an image.', width: 1400 },
+  sections: [{
+    table: {
+      cols: [{ name: 'Link', kind: 'code', width: 300 }, { name: 'What it shows', kind: 'key', width: 520 }, { name: 'Description' }],
+      rows: embeds.map((e) => [`/embed/${e.name}/`, e.meta.title, e.meta.description[0]]),
+    },
+  }],
+});
+
+await mkdir(listE.out, { recursive: true });
+await Promise.all([
+  writeFile(new URL('card.png', dist), home.png),
+  writeFile(new URL('index.html', dist), homePage({ url: homeE.url, img: home.img, embeds })),
+  writeFile(new URL('card.png', listE.out), list.png),
+  writeFile(new URL('index.html', listE.out), embedsPage({ url: listE.url, img: list.img, base: BASE_URL, embeds })),
+  writeFile(new URL('404.html', dist), notFoundPage()),
+  copyFile(new URL('public/_headers', root), new URL('_headers', dist)),
+]);
+console.log(`dist/ done: ${only.length ? only.join(', ') : names.join(', ')} + home, /embed/, 404, base ${BASE_URL}`);

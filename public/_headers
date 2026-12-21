@@ -1,6 +1,9 @@
-/embed/:name/card.png
+/card.png
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
-/card.png
+/embed/card.png
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+/embed/:name/card.png
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *

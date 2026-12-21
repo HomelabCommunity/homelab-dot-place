@@ -14,7 +14,7 @@ export const meta = {
   // Optional: footer (sources, licence), accent colour, image width (px), [left, right] column ratio, page width (px)
   footer: 'Source: wherever the data comes from.',
   // accent: '#5865F2', width: 1400, split: [1, 1], pageWidth: 1100,
-  unlisted: true, // keep the template off the homelab.place front page
+  unlisted: true, // keep the template off the home page and the Embeds list
 };
 
 // Sections stack top to bottom. side: 'right' puts a section in a second column; side: 'top' spans the full width above both.

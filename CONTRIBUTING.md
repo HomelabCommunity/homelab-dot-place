@@ -17,7 +17,7 @@ Each embed lives in its own folder under [`embed/`](embed/). All of an embed's t
 
 1. Copy `embed/template/` to `embed/<name>/`. The folder name becomes the URL, `homelab.place/embed/<name>/`: keep it short, lowercase, letters, digits and `-`.
 2. Edit `content.mjs`: the title, the Discord description lines, and the sections. Each section is a table, a bullet list or a paragraph; the comments in the template explain every option.
-3. Remove `unlisted: true` so it shows on the front page.
+3. Remove `unlisted: true` so it shows on the home page and in the Embeds list (`/embed/`).
 4. Build, look at `dist/embed/<name>/card.png`, and open a pull request against `dev` with a screenshot of the image.
 
 An embed that needs a custom layout can have its own `build.mjs` instead of the shared one: see `embed/poweredge/` and `embed/qsv/`.
