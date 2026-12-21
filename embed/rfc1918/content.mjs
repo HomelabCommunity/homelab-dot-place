@@ -14,6 +14,8 @@ export const meta = {
   pageWidth: 1200,
 };
 
+const R = (first, last) => `${first} – ${last}`;
+
 export const sections = [
   {
     title: 'Private ranges: use these for your LAN',
@@ -21,28 +23,29 @@ export const sections = [
     table: {
       cols: [
         { name: 'Block', kind: 'code', width: 210 }, { name: 'Range', kind: 'key', width: 380 },
-        { name: 'Addresses', kind: 'num', width: 170 }, { name: 'Notes' },
+        { name: 'Mask', kind: 'key', width: 160 }, { name: 'Addresses', kind: 'num', width: 150 }, { name: 'Notes' },
       ],
       rows: [
-        ['10.0.0.0/8', '10.0.0.0 – 10.255.255.255', '16,777,216', 'The most room. Pick a random second octet (10.37.x.x) to avoid clashes.'],
-        ['172.16.0.0/12', '172.16.0.0 – 172.31.255.255', '1,048,576', 'Only **172.16 – 172.31**, not all of 172.x. Docker uses 172.17+ by default.'],
-        ['192.168.0.0/16', '192.168.0.0 – 192.168.255.255', '65,536', 'Consumer routers default to 192.168.0.x and 192.168.1.x.'],
+        ['10.0.0.0/8', R('10.0.0.0', '10.255.255.255'), '255.0.0.0', '16,777,216', 'The most room: 65,536 /24 subnets.'],
+        ['172.16.0.0/12', R('172.16.0.0', '172.31.255.255'), '255.240.0.0', '1,048,576', 'Only **172.16 – 172.31**, not all of 172.x. Docker uses 172.17+ by default.'],
+        ['192.168.0.0/16', R('192.168.0.0', '192.168.255.255'), '255.255.0.0', '65,536', 'Consumer routers usually default to 192.168.0.x or 192.168.1.x.'],
       ],
     },
   },
   {
     title: 'Special ranges: not meant for LAN, use with caution',
+    side: 'top',
     table: {
-      cols: [{ name: 'Block', kind: 'code', width: 205 }, { name: 'What it is' }],
+      cols: [{ name: 'Block', kind: 'code', width: 210 }, { name: 'Range', kind: 'key', width: 380 }, { name: 'What it is' }],
       rows: [
-        ['100.64.0.0/10', '**CGNAT** shared space (RFC 6598). Tailscale uses this.'],
-        ['169.254.0.0/16', '**Link-local**: self-assigned when DHCP fails.'],
-        ['127.0.0.0/8', '**Loopback**: the machine itself.'],
-        ['192.0.2.0/24', '**Documentation** (RFC 5737), with 198.51.100.0/24 and 203.0.113.0/24. For examples only.'],
-        ['198.18.0.0/15', '**Benchmarking** (RFC 2544).'],
-        ['224.0.0.0/4', '**Multicast**.'],
-        ['fd00::/8', '**IPv6 private** (ULA, RFC 4193). Generate a random /48 inside it.'],
-        ['fe80::/10', '**IPv6 link-local**: every interface has one.'],
+        ['100.64.0.0/10', R('100.64.0.0', '100.127.255.255'), '**CGNAT** (carrier-grade NAT) shared space, RFC 6598. Tailscale uses this.'],
+        ['169.254.0.0/16', R('169.254.0.0', '169.254.255.255'), '**APIPA / link-local**: self-assigned when no DHCP server answers. Usually a sign of a DHCP problem.'],
+        ['127.0.0.0/8', R('127.0.0.0', '127.255.255.255'), '**Loopback**: the machine itself.'],
+        ['192.0.2.0/24', R('192.0.2.0', '192.0.2.255'), '**Documentation** (TEST-NET-1, RFC 5737): for examples only, never routed.'],
+        ['198.51.100.0/24', R('198.51.100.0', '198.51.100.255'), '**Documentation** (TEST-NET-2, RFC 5737): for examples only, never routed.'],
+        ['203.0.113.0/24', R('203.0.113.0', '203.0.113.255'), '**Documentation** (TEST-NET-3, RFC 5737): for examples only, never routed.'],
+        ['198.18.0.0/15', R('198.18.0.0', '198.19.255.255'), '**Benchmarking** (RFC 2544): for network device testing.'],
+        ['224.0.0.0/4', R('224.0.0.0', '239.255.255.255'), '**Multicast**.'],
       ],
     },
   },
@@ -50,9 +53,20 @@ export const sections = [
     title: 'Tips',
     bullets: [
       'Avoid **192.168.0.x, 192.168.1.x and 10.0.0.x** at home: they clash with hotel, office and friends\' networks when you VPN in.',
+      'Pick a **random second octet** in 10.0.0.0/8 instead (for example 10.37.x.x): another network you connect to is unlikely to use the same one.',
       'A simple plan: **10.<random>.<VLAN>.0/24**, one /24 per VLAN with the VLAN ID as the third octet.',
       'Private addresses aren\'t routed on the internet: you need NAT, a VPN or a tunnel to reach in or out.',
     ],
+  },
+  {
+    title: 'IPv6',
+    table: {
+      cols: [{ name: 'Block', kind: 'code', width: 150 }, { name: 'What it is' }],
+      rows: [
+        ['fd00::/8', '**Private** (ULA, RFC 4193). Generate a random /48 inside it.'],
+        ['fe80::/10', '**Link-local**: every interface has one.'],
+      ],
+    },
   },
   {
     title: 'Subnet sizes',
