@@ -1,0 +1,16 @@
+{
+  "name": "poweredge-decoder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "preview": "npm run build && npx wrangler pages dev dist",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name discord-embed-poweredge"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.67.1"
+  }
+}
