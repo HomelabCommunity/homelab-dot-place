@@ -11,6 +11,7 @@ homelab.place is one static site on Cloudflare Pages, built from this repo by `n
 | Embed | URL |
 |---|---|
 | [Dell PowerEdge Model Decoder](embed/poweredge/) | https://homelab.place/embed/poweredge/ |
+| [Homelab Mini PCs](embed/minipc/) | https://homelab.place/embed/minipc/ |
 | [Intel Quick Sync: What Do You Need?](embed/qsv/) | https://homelab.place/embed/qsv/ |
 | [PCIe Bandwidth: What Fits Where](embed/pcie/) | https://homelab.place/embed/pcie/ |
 | [Private IP Ranges (RFC 1918)](embed/rfc1918/) | https://homelab.place/embed/rfc1918/ |
@@ -57,7 +58,7 @@ All of an embed's text comes from its `content.mjs`: to fix or add information, 
 3. Remove `unlisted: true` so it shows on the home page and in the Embeds list (`/embed/`), and add it to the [table above](#embeds).
 4. Build, look at `dist/embed/<name>/card.png`, and open a pull request against `dev` with a screenshot of the image.
 
-An embed that needs a custom layout can have its own `build.mjs` instead of the shared one: see `embed/poweredge/` and `embed/qsv/`.
+An embed that needs a custom layout can have its own `build.mjs` instead of the shared one: see `embed/minipc/`, `embed/poweredge/` and `embed/qsv/`.
 
 ### Formatting rules
 

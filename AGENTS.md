@@ -25,7 +25,7 @@ homelab.place: quick-reference material for homelabbers, one Cloudflare Pages si
 | `lib/pages.mjs` | Site pages: `shell()` (head, OG tags, nav), `homePage()`, `embedsPage()`, `hardwarePage()`, `notFoundPage()` |
 | `lib/simple.mjs` | `buildSimple()` / `renderCard()`: the generic layout (tables, bullets, text; optional right column and full-width top sections) |
 | `embed/<name>/content.mjs` | The embed's content |
-| `embed/<name>/build.mjs` | Builds `dist/embed/<name>/`. Usually three lines calling `buildSimple()`; `poweredge` and `qsv` have custom layouts |
+| `embed/<name>/build.mjs` | Builds `dist/embed/<name>/`. Usually three lines calling `buildSimple()`; `minipc`, `poweredge` and `qsv` have custom layouts |
 | `embed/template/` | Starter embed for contributors to copy. Keep it minimal and `unlisted: true` |
 | `public/_headers` | Cloudflare Pages headers, copied into `dist/` |
 | `wrangler.toml` | Pages config (`pages_build_output_dir = "dist"`) |
