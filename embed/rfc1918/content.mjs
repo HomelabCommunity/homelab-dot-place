@@ -10,7 +10,7 @@ export const meta = {
   footer: 'Sources: [RFC 1918](<https://www.rfc-editor.org/rfc/rfc1918>), [RFC 6890](<https://www.rfc-editor.org/rfc/rfc6890>) (special-purpose registry), [RFC 4193](<https://www.rfc-editor.org/rfc/rfc4193>) (IPv6 ULA).',
   accent: '#A5ACFF',
   width: 1600,
-  split: [1.35, 1],
+  split: [1.3, 1],
   pageWidth: 1200,
 };
 
@@ -31,11 +31,11 @@ export const sections = [
     },
   },
   {
-    title: 'Special ranges: not for your LAN',
+    title: 'Special ranges: not meant for LAN, use with caution',
     table: {
-      cols: [{ name: 'Block', kind: 'code', width: 250 }, { name: 'What it is' }],
+      cols: [{ name: 'Block', kind: 'code', width: 205 }, { name: 'What it is' }],
       rows: [
-        ['100.64.0.0/10', '**CGNAT** shared space (RFC 6598). Tailscale uses it.'],
+        ['100.64.0.0/10', '**CGNAT** shared space (RFC 6598). Tailscale uses this.'],
         ['169.254.0.0/16', '**Link-local**: self-assigned when DHCP fails.'],
         ['127.0.0.0/8', '**Loopback**: the machine itself.'],
         ['192.0.2.0/24', '**Documentation** (RFC 5737), with 198.51.100.0/24 and 203.0.113.0/24. For examples only.'],
@@ -58,7 +58,7 @@ export const sections = [
     title: 'Subnet sizes',
     side: 'right',
     table: {
-      cols: [{ name: 'CIDR', kind: 'code', width: 80 }, { name: 'Mask', kind: 'key', grow: 1.3 }, { name: 'Addresses', kind: 'num', align: 'right' }, { name: 'Hosts', kind: 'good', align: 'right', grow: 1.7 }],
+      cols: [{ name: 'CIDR', kind: 'code', width: 66 }, { name: 'Mask', kind: 'key', width: 178 }, { name: 'Addresses', kind: 'num', align: 'right', width: 112 }, { name: 'Hosts', kind: 'good', align: 'right' }],
       rows: [
         ['/16', '255.255.0.0', '65,536', '65,534'],
         ['/20', '255.255.240.0', '4,096', '4,094'],
