@@ -8,7 +8,7 @@ homelab.place: one Cloudflare Pages site of Discord embeds. Each embed is a stat
 
 - Repo: `HomelabCommunity/homelab-dot-place` (moved from `rebrch/homelab-dot-place`, now archived). Cloudflare Pages project `homelab-dot-place`, Git integration, custom domain `homelab.place` (the only domain).
 - Every embed is served at `https://homelab.place/embed/<name>/`, where `<name>` is its folder under `embed/`.
-- Site pages: home `/` (tiles, always in alphabetical order by title: `homePage()` sorts them), the embeds index `/embed/` and `404.html`, all from `lib/pages.mjs`. Every page, embeds included, carries the shared nav bar (`NAV` / `withNav()` in `lib/site.mjs`).
+- Site pages: home `/` (tiles, always in alphabetical order by title: `homePage()` sorts them), the embeds index `/embed/`, the hardware resources page `/hardware/` (`hardwarePage()`, add links to its `resources`) and `404.html`, all from `lib/pages.mjs`. Every page, embeds included, carries the shared nav bar (`NAV` / `withNav()` in `lib/site.mjs`).
 
 ## Branches and deploys
 
@@ -20,9 +20,9 @@ homelab.place: one Cloudflare Pages site of Discord embeds. Each embed is a stat
 
 | Path | Purpose |
 |---|---|
-| `build.mjs` | Runs every `embed/*/build.mjs`, then builds the home page, the embeds index (each with a `card.png` link preview), `404.html` and `dist/_headers` |
+| `build.mjs` | Runs every `embed/*/build.mjs`, then builds the home page, the embeds index, the hardware page (each with a `card.png` link preview), `404.html` and `dist/_headers` |
 | `lib/site.mjs` | Shared: `PROD_URL`, preview-URL logic, `embed()` (name, URLs, output folder from the embed's folder), palette `P`, fonts, `renderPng()`, `version()`, `writeOut()`, nav bar (`NAV`, `nav()`, `navCss`, `withNav()`) |
-| `lib/pages.mjs` | Site pages: `shell()` (head, OG tags, nav), `homePage()`, `embedsPage()`, `notFoundPage()` |
+| `lib/pages.mjs` | Site pages: `shell()` (head, OG tags, nav), `homePage()`, `embedsPage()`, `hardwarePage()`, `notFoundPage()` |
 | `lib/simple.mjs` | `buildSimple()` / `renderCard()`: the generic layout (tables, bullets, text; optional right column and full-width top sections) |
 | `embed/<name>/content.mjs` | The embed's content |
 | `embed/<name>/build.mjs` | Builds `dist/embed/<name>/`. Usually three lines calling `buildSimple()`; `poweredge` and `qsv` have custom layouts |

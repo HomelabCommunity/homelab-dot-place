@@ -2,13 +2,14 @@
 //   dist/embed/<name>/   one folder per embed/<name>/build.mjs
 //   dist/index.html      home page (+ card.png for its link preview)
 //   dist/embed/index.html  embeds index (+ card.png)
+//   dist/hardware/index.html  hardware resources (+ card.png)
 //   dist/404.html        not-found page (without it, Pages serves the home page for unknown paths)
 //   dist/_headers        from public/
 // `npm run build -- qsv pcie` builds only those embeds (site pages and _headers are always rebuilt).
 import { readdir, copyFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { BASE_URL, REPO, root, dist } from './lib/site.mjs';
 import { renderCard } from './lib/simple.mjs';
-import { homePage, embedsPage, notFoundPage } from './lib/pages.mjs';
+import { homePage, embedsPage, hardwarePage, notFoundPage } from './lib/pages.mjs';
 
 const embedDir = new URL('embed/', root);
 const names = [];
@@ -48,14 +49,22 @@ const list = await renderCard(listE, {
     },
   }],
 });
+const hwE = site('/hardware/', new URL('hardware/', dist));
+const hw = await renderCard(hwE, {
+  meta: { title: 'Hardware', contribute: 'Hardware resources for homelabbers.', width: 1400 },
+  sections: [{ title: 'Resources', bullets: ['**Awesome Mini PC** (awesomeminipc.com): a catalog of mini PCs and SBCs for homelabbers and self-hosters, with filters and side-by-side compare.'] }],
+});
 
 await mkdir(listE.out, { recursive: true });
+await mkdir(hwE.out, { recursive: true });
 await Promise.all([
   writeFile(new URL('card.png', dist), home.png),
   writeFile(new URL('index.html', dist), homePage({ url: homeE.url, img: home.img, embeds })),
   writeFile(new URL('card.png', listE.out), list.png),
   writeFile(new URL('index.html', listE.out), embedsPage({ url: listE.url, img: list.img, base: BASE_URL, embeds })),
+  writeFile(new URL('card.png', hwE.out), hw.png),
+  writeFile(new URL('index.html', hwE.out), hardwarePage({ url: hwE.url, img: hw.img })),
   writeFile(new URL('404.html', dist), notFoundPage()),
   copyFile(new URL('public/_headers', root), new URL('_headers', dist)),
 ]);
-console.log(`dist/ done: ${only.length ? only.join(', ') : names.join(', ')} + home, /embed/, 404, base ${BASE_URL}`);
+console.log(`dist/ done: ${only.length ? only.join(', ') : names.join(', ')} + home, /embed/, /hardware/, 404, base ${BASE_URL}`);
