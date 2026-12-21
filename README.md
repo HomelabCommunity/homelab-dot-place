@@ -8,8 +8,8 @@ Quick-reference material for homelabbers: the answers that keep coming up in hom
 
 | Section | What it's for |
 |---|---|
-| [Docs](https://docs.homelab.place) | Homelab Guides: longer guides and write-ups for building and running a homelab. A separate site, built with MkDocs. |
-| [Embeds](https://homelab.place/embed/) | Quick-reference cards (PCIe bandwidth, private IP ranges, Dell PowerEdge model names, Intel Quick Sync support, …). Post a link in Discord and it unfurls as a readable image; click through for the full page. |
+| [Docs](https://docs.homelab.place) | Homelab Guides: longer guides and write-ups for building and running a homelab. A separate site, built with MkDocs from [its own repo](https://github.com/HomelabCommunity/guides-mkdocs). |
+| [Embeds](https://homelab.place/embed/) | Quick-reference cards (mini PC comparison, PCIe bandwidth, private IP ranges, Dell PowerEdge model names, Intel Quick Sync support). Post a link in Discord and it unfurls as a readable image; click through for the full page. |
 | [Hardware](https://homelab.place/hardware/) | Hand-picked hardware resources, such as [Awesome Mini PC](https://awesomeminipc.com/) for comparing mini PCs and SBCs. |
 
 More sections will follow as the site grows.

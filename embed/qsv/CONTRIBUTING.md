@@ -15,7 +15,7 @@ The "you need X or newer" sentences are **worked out automatically** from the pl
    Then open `dist/embed/qsv/card.png` (the Discord image) and `dist/embed/qsv/index.html` (the page).
 3. Open a pull request against the **`dev`** branch. Say what you changed and link a source: Intel's specs, the Intel media driver README, or Wikipedia.
 
-Once merged, the site redeploys automatically in about a minute.
+Once merged, it goes live with the next release from `dev` to `main`.
 
 ## Fixing or adding support data
 
