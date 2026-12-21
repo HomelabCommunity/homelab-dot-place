@@ -6,7 +6,7 @@ Instructions for AI coding agents updating this repo. Agentic updates are author
 
 homelab.place: one Cloudflare Pages site of Discord embeds. Each embed is a static page with OpenGraph tags plus a dark-mode image (`card.png`) that Discord shows when the link is posted.
 
-- Repo: `rebrch/homelab-dot-place`. Cloudflare Pages project `homelab-dot-place`, Git integration, custom domain `homelab.place` (the only domain).
+- Repo: `HomelabCommunity/homelab-dot-place` (moved from `rebrch/homelab-dot-place`, now archived). Cloudflare Pages project `homelab-dot-place`, Git integration, custom domain `homelab.place` (the only domain).
 - Every embed is served at `https://homelab.place/embed/<name>/`, where `<name>` is its folder under `embed/`.
 - Site pages: home `/` (tiles, always in alphabetical order by title: `homePage()` sorts them), the embeds index `/embed/` and `404.html`, all from `lib/pages.mjs`. Every page, embeds included, carries the shared nav bar (`NAV` / `withNav()` in `lib/site.mjs`).
 
