@@ -20,7 +20,7 @@ export const meta = {
 // Sections stack top to bottom. side: 'right' puts a section in a second column; side: 'top' spans the full width above both.
 // Each section can have: title, text, table { cols, rows }, bullets.
 // Column kinds: text (default, grey), key (white bold), code (blue mono), num (yellow bold), good (green bold).
-// A column can also set width (px in the image) or grow (relative width), and align: 'right'.
+// A column can also set width (px in the image; the page uses the same proportions) or grow (relative width), and align: 'right'.
 export const sections = [
   {
     title: 'A table',
