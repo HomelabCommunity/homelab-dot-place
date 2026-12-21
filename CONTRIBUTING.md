@@ -73,6 +73,10 @@ An embed that needs a custom layout can have its own `build.mjs` instead of the 
 
 The Hardware page lists links worth knowing when picking gear. Each entry is an object in the `resources` list of `hardwarePage()` in [`lib/pages.mjs`](lib/pages.mjs): a title, the link, its host name and a one-paragraph description. Add yours, build, check `dist/hardware/index.html`, and open a pull request against `dev` saying why it's useful.
 
+## Licensing
+
+By opening a pull request you agree to license your code under [MIT](LICENSE) and your content under [CC BY-NC-SA 4.0](LICENSES/CC-BY-NC-SA-4.0.txt). If your content comes from somewhere else, such as Wikipedia, name the source and its license, and add it to [LICENSING.md](LICENSING.md).
+
 ## Things to know
 
 - Discord caches link previews. A link that was already posted keeps its old preview; new posts pick up the change.
