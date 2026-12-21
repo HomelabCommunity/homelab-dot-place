@@ -1,447 +1,54 @@
-// Mini PCs commonly used in homelabs: specs, Quick Sync streams, networking, storage and idle power.
-// Data: DragonDrew, https://github.com/DragonDrew/homelab-mini-pcs (CC BY 4.0), commit 05f7cf0. The spreadsheet it was
-// taken from is saved in docs/homelab-mini-pcs.xlsx. Links in meta: [text](<url>).
+// The wording of the page and the Discord image. The machines, picks, dates and sources are in data.json, which update.mjs
+// writes from the spreadsheet in https://github.com/DragonDrew/homelab-mini-pcs (CC BY 4.0). Never edit data.json by hand.
+// Inline markup: **bold**. Links ([text](<url>)) only in meta.contribute, meta.description and meta.source.
+import { readFile } from 'node:fs/promises';
 
-export const source = {
-  author: 'DragonDrew',
-  repo: 'https://github.com/DragonDrew/homelab-mini-pcs',
-  license: 'https://creativecommons.org/licenses/by/4.0/',
-};
+const data = JSON.parse(await readFile(new URL('data.json', import.meta.url), 'utf8'));
 
 export const meta = {
   title: 'Homelab Mini PCs',
+  // Line under the title
+  contribute: 'Data by [DragonDrew](<https://github.com/DragonDrew/homelab-mini-pcs>). Found a mistake, or can measure a "No test" model? [Open an issue](<https://github.com/DragonDrew/homelab-mini-pcs/issues>)',
+  // Linked under the title, page only
+  spreadsheet: 'https://github.com/DragonDrew/homelab-mini-pcs',
+  // Discord embed description (og:description), one entry per line
   description: [
     'Mini PCs commonly used in homelabs, compared: CPU, RAM, Quick Sync streams, networking, storage and idle power.',
     'Click the image for quick info. Click the link to see full details and sources.',
   ],
-  contribute: `Data by [${source.author}](<${source.repo}>). Found a mistake, or can measure a "No test" model? [Open an issue](<${source.repo}/issues>)`,
-  accent: '#A5ACFF',
-  width: 1940,
+  // Extra text after the contribution line, image only
+  imageNote: 'See the main link and repo for details.',
+  // Added after the source line, image only (the page has the Sources panel)
+  imageCredit: `Stream data: quicksync.ktz.me by ironicbadger, ${data.dates.streams}. Specs checked ${data.dates.specs}.`,
+  source: '[Homelab mini PCs](<https://github.com/DragonDrew/homelab-mini-pcs>) by DragonDrew, [CC BY 4.0](<https://creativecommons.org/licenses/by/4.0/>). Restyled for homelab.place; the data is unchanged.',
 };
 
-export const best = [
-  { use: 'Cheap starter', pick: 'HP EliteDesk 800 G4 Mini' },
-  { use: 'Cheap with a PCIe slot', pick: 'Lenovo M720q / M920q' },
-  { use: 'All-rounder', pick: 'HP Elite Mini 800 G9 or Lenovo M90q Gen 3' },
-  { use: 'Low-power router', pick: 'CWWK / Topton N305' },
-];
+// The sentences at the top: "If you want <want>, get <get>."
+export const headlines = data.headlines;
+export const office = { title: 'Office minis, mostly bought used', models: data.office }; // main table, grouped by CPU
+export const consumer = { title: 'Consumer and enthusiast minis', models: data.consumer }; // right-hand panel, grouped by section
+export const cpus = data.cpus;
+export const sources = data.sources; // the fold-out Sources panel, page only
 
-// Stream colours: [green from, yellow from], anything lower is orange. Order: 1080p H.264, 1080p HEVC 8-bit, 4K H.264.
-export const streamCols = [
-  { name: '1080p H.264', green: 9, yellow: 6 },
-  { name: '1080p HEVC 8-bit', green: 5, yellow: 3 },
-  { name: '4K H.264', green: 4, yellow: 2 },
-];
-
-// Marks: * one tester only, + the test stopped there, ‡ sold with several CPU generations, § DDR4 or DDR5 (see `notes`).
-// netRate / storageRate / idleRate: 'good' | 'mid' | 'low' | 'none', following "Colour rules" in `sources`.
-export const groups = [
-  {
-    title: 'Office minis, mostly bought used',
-    rows: [
-      {
-        models: ['Lenovo M710q / M910q ‡', 'HP EliteDesk 800 G3 Mini ‡', 'Dell OptiPlex 7050 Micro ‡'], year: 2017,
-        cpu: 'i5-7500T', cores: '4C / 4T, 3.3 GHz', ram: 'DDR4', ramMax: '32 GB',
-        igpu: 'HD 630', av1: 'No AV1', streams: ['4', '2', '1'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: '12 W', idleRate: 'good',
-      },
-      {
-        models: ['Lenovo M720q / M920q ‡'], year: 2018,
-        cpu: 'i5-8500T', cores: '6C / 6T, 3.5 GHz', ram: 'DDR4', ramMax: '32 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['1× M.2', '+ 2.5" or PCIe'], storageRate: 'mid',
-        idle: '12–15 W', idleRate: 'mid',
-      },
-      {
-        models: ['HP EliteDesk 800 G4 Mini'], year: 2018,
-        cpu: 'i5-8500T', cores: '6C / 6T, 3.5 GHz', ram: 'DDR4', ramMax: '32 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2, or', '1× M.2 + 2.5"'], storageRate: 'mid',
-        idle: '11–12 W', idleRate: 'good',
-      },
-      {
-        models: ['Dell OptiPlex 3060 / 7060 Micro'], year: 2018,
-        cpu: 'i5-8500T', cores: '6C / 6T, 3.5 GHz', ram: 'DDR4', ramMax: '32 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['HP EliteDesk 800 G5 Mini ‡'], year: 2019,
-        cpu: 'i5-9500T', cores: '6C / 6T, 3.7 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2, or', '1× M.2 + 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Dell OptiPlex 3070 / 7070 Micro ‡'], year: 2019,
-        cpu: 'i5-9500T', cores: '6C / 6T, 3.7 GHz', ram: 'DDR4', ramMax: '32 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: '13 W', idleRate: 'mid',
-      },
-      {
-        models: ['Lenovo M70q / M80q Gen 1', 'Dell OptiPlex 3080 Micro'], year: 2020,
-        cpu: 'i5-10500T', cores: '6C / 12T, 3.8 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: '11 W', idleRate: 'good',
-      },
-      {
-        models: ['Lenovo M90q Gen 1'], year: 2020,
-        cpu: 'i5-10500T', cores: '6C / 12T, 3.8 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['2× M.2', '+ 2.5" or PCIe'], storageRate: 'good',
-        idle: '11 W', idleRate: 'good',
-      },
-      {
-        models: ['HP EliteDesk 800 G6 Mini'], year: 2020,
-        cpu: 'i5-10500T', cores: '6C / 12T, 3.8 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['2× M.2, or', '1× M.2 + 2.5"'], storageRate: 'mid',
-        idle: '11–12 W', idleRate: 'good',
-      },
-      {
-        models: ['Dell OptiPlex 7080 Micro'], year: 2020,
-        cpu: 'i5-10500T', cores: '6C / 12T, 3.8 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 630', av1: 'No AV1', streams: ['7', '2', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2, or', '1× M.2 + 2.5"'], storageRate: 'mid',
-        idle: '11 W', idleRate: 'good',
-      },
-      {
-        models: ['Lenovo M70q Gen 2 ‡'], year: 2021,
-        cpu: 'i5-11500T', cores: '6C / 12T, 3.9 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 750', av1: 'AV1 decode', streams: ['7*', '2*', '1*'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M90q Gen 2 ‡'], year: 2021,
-        cpu: 'i5-11500T', cores: '6C / 12T, 3.9 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 750', av1: 'AV1 decode', streams: ['7*', '2*', '1*'],
-        net: ['1 GbE', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['2× M.2', '+ 2.5" or PCIe'], storageRate: 'good',
-        idle: '12–14 W', idleRate: 'mid',
-      },
-      {
-        models: ['HP EliteDesk 800 G8 Mini'], year: 2021,
-        cpu: 'i5-11500T', cores: '6C / 12T, 3.9 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 750', av1: 'AV1 decode', streams: ['7*', '2*', '1*'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['2× M.2', '+ 2.5"'], storageRate: 'good',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Dell OptiPlex 7090 Micro ‡'], year: 2021,
-        cpu: 'i5-11500T', cores: '6C / 12T, 3.9 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 750', av1: 'AV1 decode', streams: ['7*', '2*', '1*'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2, or', '1× M.2 + 2.5"'], storageRate: 'mid',
-        idle: '12–14 W', idleRate: 'mid',
-      },
-      {
-        models: ['Lenovo M70q Gen 3'], year: 2022,
-        cpu: 'i5-12500T', cores: '6C / 12T (6P), 4.4 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['HP Pro Mini 400 G9 ‡'], year: 2022,
-        cpu: 'i5-12500T', cores: '6C / 12T (6P), 4.4 GHz', ram: 'DDR4 or DDR5 §', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: '5–8 W', idleRate: 'good',
-      },
-      {
-        models: ['HP Elite Mini 600 G9 ‡'], year: 2022,
-        cpu: 'i5-12500T', cores: '6C / 12T (6P), 4.4 GHz', ram: 'DDR4 or DDR5 §', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['2× M.2', '+ 2.5"'], storageRate: 'good',
-        idle: '4–5.5 W', idleRate: 'good',
-      },
-      {
-        models: ['Lenovo M80q Gen 3', 'HP Elite Mini 800 G9 ‡'], year: 2022,
-        cpu: 'i5-12500T', cores: '6C / 12T (6P), 4.4 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['2× M.2', '+ 2.5"'], storageRate: 'good',
-        idle: '4–7 W', idleRate: 'good',
-      },
-      {
-        models: ['Lenovo M90q Gen 3'], year: 2022,
-        cpu: 'i5-12500T', cores: '6C / 12T (6P), 4.4 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE, 2.5 option', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['2× M.2', '+ 2.5" or PCIe'], storageRate: 'good',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M70q Gen 4'], year: 2023,
-        cpu: 'i5-13500T', cores: '14C / 20T (6P + 8E), 4.6 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Dell OptiPlex 7010 Micro ‡'], year: 2023,
-        cpu: 'i5-13500T', cores: '14C / 20T (6P + 8E), 4.6 GHz', ram: 'DDR4', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M90q Gen 4'], year: 2023,
-        cpu: 'i5-13500T', cores: '14C / 20T (6P + 8E), 4.6 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE, 2.5 option', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['2× M.2', '+ 2.5" or PCIe'], storageRate: 'good',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Dell OptiPlex 7010 Micro Plus ‡'], year: 2023,
-        cpu: 'i5-13500T', cores: '14C / 20T (6P + 8E), 4.6 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M70q Gen 5 ‡'], year: 2024,
-        cpu: 'i5-14500T', cores: '14C / 20T (6P + 8E), 4.8 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE', '2.5 GbE option'], netRate: 'mid',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M90q Gen 5 ‡'], year: 2024,
-        cpu: 'i5-14500T', cores: '14C / 20T (6P + 8E), 4.8 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE, 2.5 option', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Dell OptiPlex 7020 Micro / Micro Plus ‡'], year: 2024,
-        cpu: 'i5-14500T', cores: '14C / 20T (6P + 8E), 4.8 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'UHD 770', av1: 'AV1 decode', streams: ['9', '3', '2'],
-        net: ['1 GbE'], netRate: 'low',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: 'No test', idleRate: 'none',
-      },
-      {
-        models: ['Lenovo M90q Gen 6'], year: 2025,
-        cpu: 'Ultra 5 235T', cores: '14C / 14T (6P + 8E), 5.0 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'Intel Graphics (3 Xe)', av1: 'AV1 decode + encode', streams: ['10+*', '10+*', '6*'],
-        net: ['1 GbE, 2.5 option', 'PCIe x8 (riser)'], netRate: 'good',
-        storage: ['3× M.2'], storageRate: 'good',
-        idle: 'No test', idleRate: 'none',
-      },
-    ],
-  },
-  {
-    title: 'Consumer and enthusiast minis',
-    rows: [
-      {
-        models: ['Beelink EQ12'], year: 2023,
-        cpu: 'N100', cores: '4C / 4T (4E), 3.4 GHz', ram: 'DDR5', ramMax: '16 GB',
-        igpu: 'UHD (24 EU)', av1: 'AV1 decode', streams: ['4', '1', '1'],
-        net: ['2× 2.5 GbE'], netRate: 'mid',
-        storage: ['1× M.2', '+ 2.5"'], storageRate: 'mid',
-        idle: '12–14 W', idleRate: 'mid',
-      },
-      {
-        models: ['Beelink EQ14'], year: 2024,
-        cpu: 'N150', cores: '4C / 4T (4E), 3.6 GHz', ram: 'DDR4', ramMax: '16 GB',
-        igpu: 'Intel Graphics (24 EU)', av1: 'AV1 decode', streams: ['4', '1', '1'],
-        net: ['2× 1 or 2.5 GbE', '(check revision)'], netRate: 'mid',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: '7–10 W', idleRate: 'good',
-      },
-      {
-        models: ['CWWK / Topton N305 router'], year: 2023,
-        cpu: 'i3-N305', cores: '8C / 8T (8E), 3.8 GHz', ram: 'DDR5', ramMax: '16 GB',
-        igpu: 'UHD (32 EU)', av1: 'AV1 decode', streams: ['6*', '2*', '1*'],
-        net: ['4× 2.5 GbE'], netRate: 'mid',
-        storage: ['1× M.2', '+ slow M.2 add-on'], storageRate: 'mid',
-        idle: '9–11 W', idleRate: 'good',
-      },
-      {
-        models: ['Minisforum MS-01 (i5) ‡'], year: 2024,
-        cpu: 'i5-12600H', cores: '12C / 16T (4P + 8E), 4.5 GHz', ram: 'DDR5', ramMax: '64 GB',
-        igpu: 'Iris Xe (80 EU)', av1: 'AV1 decode', streams: ['7', '3', '2'],
-        net: ['2× 10G SFP+', '2× 2.5 GbE, PCIe'], netRate: 'good',
-        storage: ['3× M.2'], storageRate: 'good',
-        idle: '13 W', idleRate: 'mid',
-      },
-      {
-        models: ['Minisforum MS-01 (i9) ‡'], year: 2024,
-        cpu: 'i9-13900H', cores: '14C / 20T (6P + 8E), 5.4 GHz', ram: 'DDR5', ramMax: '96 GB',
-        igpu: 'Iris Xe (96 EU)', av1: 'AV1 decode', streams: ['10+', '4', '3'],
-        net: ['2× 10G SFP+', '2× 2.5 GbE, PCIe'], netRate: 'good',
-        storage: ['3× M.2'], storageRate: 'good',
-        idle: '14 W', idleRate: 'mid',
-      },
-      {
-        models: ['ASUS NUC 14 Pro (tall) ‡'], year: 2024,
-        cpu: 'Ultra 5 125H', cores: '14C / 18T (4P + 8E + 2LP), 4.5 GHz', ram: 'DDR5', ramMax: '96 GB',
-        igpu: 'Arc (7 Xe)', av1: 'AV1 decode + encode', streams: ['10+*', '10+*', '4*'],
-        net: ['2.5 GbE'], netRate: 'mid',
-        storage: ['2× M.2', '+ 2.5"'], storageRate: 'good',
-        idle: '8–9 W', idleRate: 'good',
-      },
-      {
-        models: ['ASUS NUC 15 Pro ‡'], year: 2025,
-        cpu: 'Ultra 7 255H', cores: '16C / 16T (6P + 8E + 2LP), 5.1 GHz', ram: 'DDR5', ramMax: '96 GB',
-        igpu: 'Arc 140T (8 Xe)', av1: 'AV1 decode + encode', streams: ['10+*', '10+*', '5*'],
-        net: ['2.5 GbE'], netRate: 'mid',
-        storage: ['2× M.2'], storageRate: 'mid',
-        idle: 'Under 8 W', idleRate: 'good',
-      },
-    ],
-  },
-];
-
+// Notes: the first list goes under the main table, the second in its own panel on the right.
 export const notes = [
-  'QSV streams: the lower median, by iGPU, of how many simultaneous same-resolution transcodes keep an average speed of 1.0x or faster, from i5 and Ultra 5 chips where tested. Not a 4K-to-1080p Plex or Jellyfin limit. 10+ means the test stopped at 10. The H.264 tests decode on the CPU and encode with Quick Sync, so CPU speed affects them too; the HEVC test uses Quick Sync for both.',
-  '* All results come from one tester, so treat it as a rough guide. The Ultra 5 235T figures come from the 65 W Ultra 5 235, which has the same iGPU.',
-  'Models share a row when RAM, networking and storage match. CPU shown is a typical choice and other chips were sold. C / T = cores / threads; P, E and LP = performance, efficient and low-power cores; GHz = max boost. RAM is the official maximum. Risers, drive brackets and 2.5 GbE options are often sold separately.',
-  '‡ Sold with more than one CPU generation. The row shows one typical chip, and another generation can have a different iGPU and stream count: Lenovo M710q / M910q, HP 800 G3 and Dell 7050 (6th–7th gen); Lenovo M720q / M920q, HP 800 G5 and Dell 3070 / 7070 (8th–9th); Lenovo M70q / M90q Gen 2 and Dell 7090 (10th–11th); HP 600 G9 and Dell 7010 Micro / Micro Plus (12th–13th); HP 400 G9 and 800 G9 (12th–14th); Dell 7020 Micro (12th or 14th; Micro Plus 14th only); Lenovo M70q / M90q Gen 5 (13th–14th); Minisforum MS-01 (12th–13th); ASUS NUC 14 Pro (Core Ultra or Core 3 100U); ASUS NUC 15 Pro (Core Ultra or non-Ultra Intel Core chips).',
-  '§ Sold with DDR4 or DDR5 depending on the configuration, so check the unit before buying RAM. HP 400 G9: either type, 2 SO-DIMMs, up to 64 GB. HP 600 G9: DDR4 versions have 1 SO-DIMM, a 16 GB maximum and no 2.5-inch drive.',
-  'Idle power was measured at the wall by reviewers (one owner for both MS-01 rows) on one model in the row, sometimes with a different CPU. "No test" means no reliable measurement was found.',
-  'Not from official spec sheets: the M90q Gen 2 PCIe 3.0 x8 slot, and the PCIe card taking the 2.5-inch bay on the M90q Gen 2 to Gen 4 (Lenovo states this only for Gen 1). AV1 support on N-series and Core Ultra, and EU / Xe core counts, are from third-party sources.',
-  'Made by DragonDrew · Stream data: quicksync.ktz.me, 2 Dec 2026 · Specs checked December 2026. Corrections welcome.',
-];
-
-// The spreadsheet's Sources tab: [item, text]. URLs become links on the page.
-export const sources = [
   {
-    title: 'Idle power, by model tested',
-    rows: [
-      ['HP 800 G3', 'https://sheley.org/mini-pc-idle-power/ (quoting ServeTheHome)'],
-      ['Lenovo M920q', 'https://www.servethehome.com/lenovo-thinkcentre-m920-and-m920q-tiny-guide-and-review/3/'],
-      ['HP 800 G4', 'https://www.servethehome.com/hp-elitedesk-800-g4-mini-tinyminimicro-guide-review/3/'],
-      ['Dell 7070', 'https://www.servethehome.com/dell-optiplex-7070-micro-project-tinyminimicro-guide-and-review/3/'],
-      ['Lenovo M80q', 'https://www.servethehome.com/lenovo-thinkcentre-m80q-tiny-1l-pc-review/4/'],
-      ['Lenovo M90q', 'https://www.servethehome.com/lenovo-thinkcentre-m90q-tiny-review-10-cores-in-a-1l-pc/4/'],
-      ['HP 800 G6', 'https://www.servethehome.com/hp-elitedesk-800-g6-mini-35w-1l-pc-review/3/'],
-      ['Dell 7080', 'https://www.servethehome.com/dell-optiplex-7080-micro-review-the-evolution/3/'],
-      ['Lenovo M90q Gen 2', 'https://www.servethehome.com/lenovo-thinkcentre-m90q-tiny-gen2-tinyminimicro-review-intel/4/'],
-      ['Dell 7090 with a 10th gen CPU', 'https://sheley.org/mini-pc-idle-power/ (quoting ServeTheHome)'],
-      ['HP 400 G9 (i5-14500T)', 'https://www.notebookcheck.net/HP-Pro-Mini-400-G9-Mini-PC-review-Compact-workstation-impresses-with-good-efficiency-thanks-to-Intel-Core-i5-14500T.869070.0.html (Windows 11, idle minimum to average)'],
-      ['HP 600 G9 (i7-12700T)', 'https://www.servethehome.com/hp-elite-mini-600-g9-review-an-updated-hp-returns-to-project-tinyminimicro-intel/3/'],
-      ['HP 800 G9', 'https://www.servethehome.com/hp-elite-mini-800-g9-review-hp-project-tinyminimicro-intel/3/'],
-      ['Beelink EQ12', 'https://www.cnx-software.com/2023/05/16/beelink-eq12-review-intel-processor-n100-mini-pc-windows-11-truenas-pfsense-ubuntu/'],
-      ['Beelink EQ14', 'https://minipc.guru/mini-pc/beelink-eq14 (quoting Notebookcheck)'],
-      ['CWWK / Topton N305', 'https://www.servethehome.com/almost-a-decade-in-the-making-our-fanless-intel-i3-n305-2-5gbe-firewall-review/4/'],
-      ['MS-01 (i5)', 'https://scottstuff.net/posts/2025/01/08/minisforum-ms01-power/ (one owner, Ubuntu, no add-in card)'],
-      ['MS-01 (i9)', 'https://scottstuff.net/posts/2025/01/08/minisforum-ms01-power/ (same owner and setup as the i5)'],
-      ['NUC 14 Pro', 'https://www.servethehome.com/asus-nuc-14-pro-review-intel-core/4/'],
-      ['NUC 15 Pro (Ultra 7 255H)', 'https://www.computerbase.de/artikel/pc-systeme/asus-nuc-15-pro-test.93178/ (Windows 11, 4K display)'],
+    title: 'Reading the numbers',
+    items: [
+      '**Streams:** how many same-resolution transcodes run at once in real time: 1080p H.264, 1080p HEVC (8-bit) and 4K H.264. **Not a 4K-to-1080p Plex or Jellyfin limit.**',
+      'Each figure is the median for that iGPU, from i5 and Ultra 5 chips where tested. **10+** means the test stopped at 10. An asterisk (*) means one tester only, so a rough guide.',
+      'The H.264 tests decode on the CPU, so CPU speed affects them. The HEVC test uses Quick Sync for both. Ultra 5 235T figures come from the 65 W Ultra 5 235, which has the same iGPU.',
+      '**Idle:** measured at the wall by reviewers, sometimes with a different CPU. "No test" means no reliable figure was found.',
     ],
   },
   {
-    title: 'Typical QSV streams, by iGPU (1080p H.264 / 1080p HEVC 8-bit / 4K H.264)',
-    rows: [
-      ['HD 630', '4 / 2 / 1. Median of 3 / 3 / 3 tests. i5 / Ultra 5 chips: i5-7500T'],
-      ['UHD 630', '7 / 2 / 2. Median of 15 / 15 / 14 tests. i5 / Ultra 5 chips: i5-8400, i5-8500, i5-8500T, i5-8600K, i5-8600T, i5-9500, i5-9500T, i5-10400, i5-10400T, i5-10500, i5-10500T'],
-      ['UHD 750', '7 / 2 / 1. Median of 1 / 1 / 1 tests. i5 / Ultra 5 chips: i5-11600K'],
-      ['UHD 770', '9 / 3 / 2. Median of 19 / 18 / 18 tests. i5 / Ultra 5 chips: i5-12500, i5-12600K, i5-12600T, i5-13500, i5-13600K, i5-14500, i5-14500T, i5-14600K'],
-      ['Iris Xe (80 EU)', '7 / 3 / 2. Median of 4 / 4 / 3 tests. i5 / Ultra 5 chips: i5-12500H, i5-12600H'],
-      ['Iris Xe (96 EU)', '10+ / 4 / 3. Median of 4 / 4 / 4 tests. No i5 tested, so i7-12700H, i7-12800H, i9-12900HK, i9-13900H'],
-      ['Intel Graphics (3 Xe)', '10+ / 10+ / 6. Median of 1 / 1 / 1 tests. i5 / Ultra 5 chips: Ultra 5 235'],
-      ['Arc (7 Xe)', '10+ / 10+ / 4. Median of 2 / 2 / 2 tests. i5 / Ultra 5 chips: Ultra 5 125H'],
-      ['Arc 140T (8 Xe)', '10+ / 10+ / 5. Median of 1 / 1 / 1 tests. No i5 tested, so Ultra 7 255H'],
-      ['UHD (24 EU)', '4 / 1 / 1. Median of 7 / 6 / 6 tests. No i5 tested, so N100, N150'],
-      ['UHD (32 EU)', '6 / 2 / 1. Median of 7 / 2 / 5 tests. No i5 tested, so i3-N305'],
-      ['Iris Xe', 'H chips only. Low-power U and P chips are left out because they are not comparable to the MS-01.'],
-      ['Lower median', 'Where the middle falls between two results, the lower one is used.'],
-      ['Pass rule', 'The benchmark passes a stream count when the average speed across all streams is 1.0x or faster, so a single stream can run slightly slower than real time. Streams that fail are left out of the average.'],
-      ['H.264 tests', 'The 1080p and 4K H.264 tests decode the video on the CPU and encode it with Quick Sync, so a faster CPU scores higher with the same iGPU. The HEVC test uses Quick Sync for both. Plex and Jellyfin normally decode H.264 on the iGPU too.'],
-      ['One tester', '* marks a figure where every result comes from one tester (submitter names are compared ignoring case). Repeat runs by the same person count once.'],
-      ['Matching', 'Chips were matched to iGPUs from general knowledge. i5-12400, i5-14400 and i3-14100 (UHD 730) are left out, as is an i7-12700KF result from a separate graphics card. The 32 EU figures use the i3-N305 only, because the one N250 result (4-core) is from the same tester and does not match the N305 row.'],
-    ],
-  },
-  {
-    title: 'Colour rules',
-    rows: [
-      ['1080p H.264 streams', 'Green 9 or more, yellow 6–8, orange under 6'],
-      ['1080p HEVC streams', 'Green 5 or more, yellow 3–4, orange under 3'],
-      ['4K H.264 streams', 'Green 4 or more, yellow 2–3, orange under 2'],
-      ['Network / PCIe', 'Green: PCIe slot or 10 GbE. Yellow: 2.5 GbE fitted or optional. Orange: 1 GbE only'],
-      ['Storage', 'Green: 3 or more drives fit. Yellow: 2 drives'],
-      ['Idle power', 'By upper figure. Green up to 12 W, yellow 13–20 W, orange over 20 W'],
-    ],
-  },
-  {
-    title: 'Other sources',
-    rows: [
-      ['QSV streams', 'https://quicksync.ktz.me/ (data updated 2 Dec 2026). The exact snapshot used, and the scripts that compute the medians, are in the GitHub repo: https://github.com/DragonDrew/homelab-mini-pcs (data/quicksync-benchmarks-2026-12-02.json)'],
-      ['Lenovo specs', 'https://psref.lenovo.com/'],
-      ['HP 800 G9 specs', 'https://h20195.www2.hp.com/v2/GetPDF.aspx/c08017769.pdf'],
-      ['Used HP, Dell and Lenovo specs', 'https://computingforgeeks.com/best-used-tiny-pc-homelab/'],
-      ['Dell 7020 Micro storage', 'https://drivesolutions.com/upgrade/model/view/id/651957/'],
-      ['Dell 7020 networking', 'https://www.storagereview.com/review/dell-optiplex-micro-plus-7020-review (the closely related Micro Plus)'],
-      ['HP 800 G8 specs', 'https://h20195.www2.hp.com/v2/GetPDF.aspx/c07048012.pdf'],
-      ['HP Pro Mini 400 G9 specs', 'https://www.rackfinity.com/content/ProMini400G9.pdf'],
-      ['HP 600 G9 specs', 'https://h20195.www2.hp.com/v2/getpdf.aspx/c08017710.pdf'],
-      ['Dell 7010 Micro specs', 'https://www.dell.com/support/manuals/en-us/optiplex-7010-micro/optiplex-micro-7010-owners-manual/storage'],
-      ['Dell 7090 Micro specs', 'https://www.servethehome.com/dell-optiplex-7090-micro-review/2/'],
-      ['HP 800 G4 specs', 'https://h20195.www2.hp.com/v2/getpdf.aspx/c06040430.pdf'],
-      ['HP 800 G5 specs', 'https://www.rackfinity.com/content/800G5-QuickSpecs.pdf'],
-      ['HP 800 G6 specs', 'https://cdn.competec.ch/documents2/7/3/0/181726037/181726037.pdf'],
-      ['Dell 3060 specs', 'https://static.bhphoto.com/lit_files/514691.pdf'],
-      ['Dell 7060 specs', 'https://dl.dell.com/topicspdf/optiplex-7060-desktop_specifications3_en-us.pdf'],
-      ['Dell 3070 specs', 'https://dl.dell.com/topics/pdf/optiplex-3070-desktop_owners-manual5_en-us.pdf'],
-      ['Dell 7070 specs', 'https://dl.dell.com/content/manual51595716-dell-optiplex-7070-micro-setup-and-specifications.pdf'],
-      ['Dell 3080 specs', 'https://static.bhphoto.com/lit_files/676698.pdf'],
-      ['Dell 7050 specs', 'https://www.dell.com/support/manuals/en-us/optiplex-7050-micro/'],
-      ['MS-01 specs', 'https://store.minisforum.com/products/minisforum-ms-01'],
-      ['NUC 14 Pro specs', 'https://www.asus.com/us/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-14-pro/techspec/'],
-      ['AV1 support', 'https://www.intel.com/content/www/us/en/docs/onevpl/developer-reference-media-intel-hardware/1-1/overview.html'],
-      ['Dell release years', 'https://www.hardware-corner.net/guides/optiplex-models-by-year/'],
-      ['NUC 15 Pro specs', 'https://www.asus.com/displays-desktops/nucs/nuc-mini-pcs/asus-nuc-15-pro/techspec/'],
-    ],
-  },
-  {
-    title: 'Worth knowing',
-    rows: [
-      ['RAM type', 'HP Pro Mini 400 G9 and Elite Mini 600 G9 were sold with DDR4 or DDR5 (HP QuickSpecs and HP spec pages; Kingston lists both). The 600 G9 DDR4 version has 1 SO-DIMM, 16 GB max and no 2.5" drive. Dell OptiPlex 7010 Micro is DDR4 and 7010 Micro Plus is DDR5 (Dell manuals). 11th gen rows are DDR4 only. Every other row was checked as one type only.'],
-      ['Not confirmed', 'the M90q Gen 2 PCIe 3.0 x8 slot, and the PCIe card taking the 2.5-inch bay on the M90q Gen 2 to Gen 4 (Lenovo states this only for Gen 1). AV1 support on N-series and Core Ultra, and EU / Xe core counts, are from third-party sources.'],
-      ['HP 800 G4, G5, G6 storage', 'HP QuickSpecs say the 2.5" drive cannot be selected together with a second M.2 drive. Some owners fit both unofficially.'],
-      ['Dell 7080 Micro storage', 'The board has two M.2 SSD slots and a SATA connector, but Dell does not list all three drives together as a supported configuration. Some owners run all three.'],
-      ['ASUS NUC 15 Pro', 'The Tall version takes an optional ASUS module that adds a second 2.5 GbE port or an extra M.2 2280 SSD.'],
-      ['Dell 7060 Micro idle', 'ServeTheHome measured just over 18 W idle with a 65 W CPU. Its 9–12 W figure for 35 W chips is an estimate, so the row says No test.'],
-      ['AV1', 'Decode on UHD 750, UHD 770 and Iris Xe is from Intel documentation. N-series decode, and encode on Core Ultra, are from third-party sources.'],
-      ['Release years', 'Dell: hardware-corner.net and Wikipedia. HP: Wikipedia, hardware-corner.net and ServeTheHome. Lenovo: Wikipedia, ServeTheHome and Lenovo. ASUS: press release and launch coverage. Minisforum: TechPowerUp. Checked separately by the author: Lenovo M70q Gen 3 (February 2022), Lenovo M80q Gen 3 (2022), Lenovo M70q Gen 4 (2023), HP Pro Mini 400 G9 and Elite Mini 600 / 800 G9 (mid 2022), Lenovo M90q Gen 4 (July 2023), Lenovo M90q Gen 5 (mid 2024).'],
-      ['235T streams', 'Measured on the 65 W Ultra 5 235, which has the same 3 Xe-core iGPU.'],
-      ['M720q idle', 'One six-core M720q tested at 27 W, well above the M920q in the same chassis.'],
-      ['M90q Gen 1 idle', 'Measured with a ten-core i9.'],
-      ['NUC 14 Pro idle', 'Measured with a Core Ultra 7 165H.'],
-      ['MS-01 idle', 'One owner measured 13.2 W (i5) and 14.4 W (i9) on Ubuntu with no add-in card and no power tuning, using a managed PDU. With a Mellanox ConnectX-5 card fitted the same machines drew 32.1 W and 27.1 W. ServeTheHome measured 25–29 W on its i9 review unit.'],
-      ['MS-01 RAM', 'Intel lists 64 GB for the i5-12600H and 96 GB for the i9-13900H, so the i5 row shows 64 GB. Minisforum quotes 96 GB for the MS-01.'],
-      ['HP 400 G9 idle', 'Notebookcheck idle minimum to average, measured with an i5-14500T on Windows 11. Its idle maximum was 13.3 W.'],
-      ['M90q Gen 2 idle', 'ServeTheHome measured around 12–14 W with an 11th gen CPU.'],
-      ['NUC 14 Pro CPUs', 'Also sold with a Core 3 100U (ASUS spec page), which has a different, older iGPU from the Core Ultra chips.'],
-      ['Mixed generations', 'Sold with more than one CPU generation. The row shows one typical chip, and another generation can have a different iGPU and stream count: Lenovo M710q / M910q, HP 800 G3 and Dell 7050 (6th–7th gen); Lenovo M720q / M920q, HP 800 G5 and Dell 3070 / 7070 (8th–9th); Lenovo M70q / M90q Gen 2 and Dell 7090 (10th–11th); HP 600 G9 and Dell 7010 Micro / Micro Plus (12th–13th); HP 400 G9 and 800 G9 (12th–14th); Dell 7020 Micro (12th or 14th; Micro Plus 14th only); Lenovo M70q / M90q Gen 5 (13th–14th); Minisforum MS-01 (12th–13th); ASUS NUC 14 Pro (Core Ultra or Core 3 100U); ASUS NUC 15 Pro (Core Ultra or non-Ultra Intel Core chips). Sources: Lenovo PSREF, HP QuickSpecs, Dell manuals and hardware-corner.net, TechPowerUp (MS-01) and Notebookcheck (NUC 15 Pro).'],
+    title: 'Before you buy',
+    items: [
+      '**Sold with several CPU generations:** the row shows one typical chip. Another generation can have a different iGPU and stream count, so check the listing.',
+      '**DDR4/5:** sold with either, so check the unit before buying RAM. HP 600 G9 DDR4 versions have one RAM slot, a 16 GB maximum and no 2.5" drive.',
+      'Risers, drive brackets and 2.5 GbE options are often sold separately. RAM is the official maximum.',
+      '**Cores:** C / T = cores / threads. P, E and LP = performance, efficient and low-power cores. GHz = max boost.',
+      '**Not from official spec sheets:** the M90q Gen 2 PCIe slot, the PCIe card taking the 2.5" bay on the M90q Gen 2 to Gen 4, AV1 on N-series and Core Ultra, and EU / Xe core counts.',
     ],
   },
 ];
