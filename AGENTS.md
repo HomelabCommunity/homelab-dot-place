@@ -4,7 +4,7 @@ Instructions for AI coding agents updating this repo. Agentic updates are author
 
 ## What this is
 
-homelab.place: one Cloudflare Pages site of Discord embeds. Each embed is a static page with OpenGraph tags plus a dark-mode image (`card.png`) that Discord shows when the link is posted.
+homelab.place: quick-reference material for homelabbers, one Cloudflare Pages site. Sections: Discord embeds (each a static page with OpenGraph tags plus a dark-mode image, `card.png`, that Discord shows when the link is posted), a Hardware resources page, and a link to the separate Docs site.
 
 - Repo: `HomelabCommunity/homelab-dot-place` (moved from `rebrch/homelab-dot-place`, now archived). Cloudflare Pages project `homelab-dot-place`, Git integration, custom domain `homelab.place` (the only domain).
 - Every embed is served at `https://homelab.place/embed/<name>/`, where `<name>` is its folder under `embed/`.
@@ -37,7 +37,7 @@ homelab.place: one Cloudflare Pages site of Discord embeds. Each embed is a stat
 - An embed's `meta.description` is the Discord description (one entry per line, plain text in Discord). The contribution line (`meta.contribute`, or the default "This list is not complete…" linking to the embed's folder) goes on the page and image, not in the description.
 - The docs portal https://docs.homelab.place (Homelab Guides, MkDocs) is a separate site and repo; it stays separate. This repo only links to it (`DOCS_URL` in `lib/site.mjs`).
 - Changes to `lib/` affect every embed: rebuild everything and look at every `card.png`.
-- New embed: copy `embed/template/`, remove `unlisted`, add it to the table in `README.md`. Listed embeds appear on the home page and `/embed/` automatically.
+- New embed: copy `embed/template/`, remove `unlisted`, add it to the table in `CONTRIBUTING.md`. The README stays a short overview of the whole site; embed details belong in `CONTRIBUTING.md`. Listed embeds appear on the home page and `/embed/` automatically.
 - New top-level section: add it to `NAV` in `lib/site.mjs` and build its page with `shell()` from `lib/pages.mjs`.
 - Embed pages must keep `withNav(page, '/embed/')` so the nav bar stays on every page.
 

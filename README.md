@@ -1,39 +1,22 @@
 # homelab.place
 
-Quick-reference cards for homelab chats. Each embed is a page plus a dark-mode image: post its link in Discord and it unfurls as the image.
+Quick-reference material for homelabbers: the answers that keep coming up in homelab chats, in a form you can read at a glance or drop into a conversation.
 
-**Live:** https://homelab.place (home) · https://homelab.place/embed/ (all embeds)
+**Live:** https://homelab.place
 
-| Embed | URL |
+## What's on the site
+
+| Section | What it's for |
 |---|---|
-| [Dell PowerEdge Model Decoder](embed/poweredge/) | https://homelab.place/embed/poweredge/ |
-| [Intel Quick Sync: What Do You Need?](embed/qsv/) | https://homelab.place/embed/qsv/ |
-| [PCIe Bandwidth: What Fits Where](embed/pcie/) | https://homelab.place/embed/pcie/ |
-| [Private IP Ranges (RFC 1918)](embed/rfc1918/) | https://homelab.place/embed/rfc1918/ |
-| [Embed Template](embed/template/) | Copy this to start a new embed |
+| [Docs](https://docs.homelab.place) | Homelab Guides: longer guides and write-ups for building and running a homelab. A separate site, built with MkDocs. |
+| [Embeds](https://homelab.place/embed/) | Quick-reference cards (PCIe bandwidth, private IP ranges, Dell PowerEdge model names, Intel Quick Sync support, …). Post a link in Discord and it unfurls as a readable image; click through for the full page. |
+| [Hardware](https://homelab.place/hardware/) | Hand-picked hardware resources, such as [Awesome Mini PC](https://awesomeminipc.com/) for comparing mini PCs and SBCs. |
 
-## Build
+More sections will follow as the site grows.
 
-Node 20+.
+## Contributing
 
-```sh
-npm ci
-npm run build             # every embed + home, /embed/ and 404, into dist/
-npm run build -- qsv pcie # only these embeds (site pages are always rebuilt)
-```
-
-Open `dist/embed/<name>/card.png` (the Discord image) and `dist/embed/<name>/index.html` (the page).
-
-## Adding an embed
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). Short version: copy `embed/template/` to `embed/<name>/`, edit `content.mjs`, open a pull request against `dev`. It appears at `homelab.place/embed/<name>/` on the home page and in the Embeds list.
-
-## Branches and deploys
-
-- **`dev`**: all work goes here. Pushes deploy a Cloudflare Pages preview.
-- **`main`**: the live site. It changes only through a pull request from `dev`; each merge deploys automatically.
-
-Discord caches link previews, so links that were already posted keep their old preview.
+Corrections, new embeds, new resources and ideas are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the site is built, the list of embeds, and how to add or fix one. Open an [issue](https://github.com/HomelabCommunity/homelab-dot-place/issues) for anything else.
 
 ## Maintenance
 
